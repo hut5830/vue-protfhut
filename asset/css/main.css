@@ -1,68 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap');
 
-/* Font ทั่วไป */
-* {
-  font-family: 'Prompt', sans-serif !important;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --ink: #0f1830;
+  --desk: #16213d;
+  --desk-2: #1c2a4c;
+  --line: #2a3962;
+  --paper: #e9edf7;
+  --mute: #9aa6c4;
+  --lamp: #ffc845;
+  --sky: #6ea2ff;
+  --font-display: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Anuphan', sans-serif;
 }
 
 html {
-  background: linear-gradient(135deg, #293441, #42586d, #23384b);
-  background-size: 300% 300%;
-  animation: bgMove 10s ease infinite;
-  position: relative;
-  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
-.ant-divider-horizontal.ant-divider-with-text::before,
-.ant-divider-horizontal.ant-divider-with-text::after {
-  border-color: white !important;
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
-
-
-/* Gradient Animation */
-@keyframes bgMove {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--paper);
+  margin: 0;
 }
 
-/* Soft noise overlay */
-html::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png'); /* ลาย noise เบาๆ */
-  opacity: 0.04;
-  z-index: 0;
+::selection {
+  background: var(--lamp);
+  color: var(--ink);
 }
 
-/* Optional subtle particle effect */
-html::after {
-  content: '';
-  position: absolute;
-  background-image: radial-gradient(rgba(0, 119, 255, 0.1) 1px, transparent 1px);
-  background-size: 40px 40px;
-  animation: particleAnim 30s linear infinite;
-  opacity: 0.1;
-  z-index: 0;
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-@keyframes particleAnim {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 200px 200px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

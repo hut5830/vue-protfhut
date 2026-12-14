@@ -1,1093 +1,1450 @@
 <template>
-    <div>
-        <a-row
-            :class="{ 'shadow-4xl bg-gray-800 border-b-2 border-aliceblue rounded-b-[25%]': dataMyself.length > 0, 'fadein-to-header': dataMyself.length == 0 }">
-            <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                <a-page-header v-if="dataMyself.length > 0" style="justify-self: center">
-                    <template #title>
-                        <h1 class="text-2xl font-bold dark:text-white text-white">{{ `Portfolio` }}</h1>
-                        <span class="text-sm typing-text dark:text-white text-white">{{ displayText }}</span>
-                    </template>
-                    <template #avatar>
-                        <img src="https://cdn-icons-png.flaticon.com/512/2210/2210153.png" alt="Avatar"
-                            class="img-headbar" />
-                    </template>
+    <div class="page">
+        <!-- Navigation -->
+        <header class="nav" :class="{ 'nav--solid': scrolled }">
+            <div class="wrap nav__inner">
+                <a href="#top" class="nav__brand" aria-label="กลับขึ้นด้านบน">
+                    <span class="nav__mark">TC</span>
+                    <span class="nav__name">Tatchakorn C.</span>
+                </a>
+                <nav class="nav__links" aria-label="เมนูหลัก">
+                    <a href="#deskside">Deskside</a>
+                    <a href="#experience">ประสบการณ์</a>
+                    <a href="#projects">ผลงาน</a>
+                    <a href="#skills">ทักษะ</a>
+                    <a href="#contact">ติดต่อ</a>
+                </nav>
+                <a :href="RESUME_TH" target="_blank" rel="noopener" class="btn btn--small btn--ghost">Resume</a>
+            </div>
+        </header>
 
-                    <AI class="text-blue-500" />
-                </a-page-header>
-                <a-page-header v-else class="pt-[6.75rem]"></a-page-header>
-            </a-col>
-        </a-row>
-
-        <a-row class="justify-center !overflow-hidden">
-            <a-col :xs="24" :sm="24" :md="24" :lg="15" :xl="15" v-if="isHidden">
-                <a-page-header style="align-content: center;width: 100%;" :class="{ 'hidden': isHidden }">
-                    <template #title>
-                        <h1 class="text-2xl font-bold dark:text-white text-white">{{ `Portfolio` }}</h1>
-                    </template>
-                    <template #subTitle>
-                        <span class="text-sm typing-text dark:text-white text-white">{{ displayText }}</span>
-                    </template>
-                    <template #avatar>
-                        <img @animationend="hideElement" src="https://cdn-icons-png.flaticon.com/512/2210/2210153.png"
-                            alt="Avatar" class="img-headbars" :class="{ 'fadeout-to-header': dataMyself.length > 0 }" />
-                    </template>
-                </a-page-header>
-            </a-col>
-
-            <a-col :xs="24" :sm="24" :md="9" :lg="5" :xl="5"
-                :class="{ 'fade-in-connect shadow-2xl': dataMyself.length > 0 }" style="
-                    border-top-right-radius:5%;">
-                <a-layout-sider class="dark:text-white text-white"
-                    :class="{ 'fade-in-image': activeApple, 'fade-out-image bg-blue-000': !activeApple }" width="100%">
-                    <div class="img">
-                        <div v-if="activeApple"
-                            class="fade-in-active-profile z-[2] absolute top-[-80px] left-[-70px] animate-pulse w-full h-full flex items-center justify-center">
-                            <CheckCircleFilled class="text-green-500 bg-green-500 text-[2.1rem]"
-                                style="border-radius: 100%;" />
-                        </div>
-                        <img src="/image/436464547_25506951142252229_7027954772834418892_n.jpg" class="img-profile"
-                            alt="User Image" />
-                    </div>
-                    <p class="text-white text-center text-2xl font-bold">
-                        Tatchakorn Chomyong
+        <main id="top">
+            <!-- Hero -->
+            <section class="hero wrap">
+                <div class="hero__text">
+                    <p class="hero__hello reveal" style="--d: 0ms">สวัสดีครับ ผมชื่อฮัท</p>
+                    <h1 class="hero__name reveal" style="--d: 80ms">Tatchakorn<br />Chomyong</h1>
+                    <p class="hero__role reveal" style="--d: 160ms">
+                        Full-stack Developer ทำทั้ง API, เว็บ และฐานข้อมูล ตั้งแต่ออกแบบจนขึ้น production
+                        ประสบการณ์ {{ experience }} ใน logistics, กฎหมาย, อสังหาฯ และประกันภัย
                     </p>
-                    <p class="text-center">
-                        <LoginOutlined /> {{ dataMyself.length > 0 ? 'เชื่อมต่อโปรไฟล์แล้ว' : 'เชื่อมต่อโปรไฟล์' }}
-                    </p>
-
-                    <div class="m-5">
-                        <a-input-group compact>
-                            <a-button style="width: 100%;" type="primary" shape="round" size="middle"
-                                :class="{ 'bg-green-600': dataMyself.length > 0 }" :loading="isLoading"
-                                @click="activeApple = true; getCongrat(); activeAI = false;">
-                                {{ dataMyself.length > 0 ? 'เชื่อมต่อสำเร็จ (Reconnect..)' : 'เชื่อมต่อ..' }}</a-button>
-                        </a-input-group>
+                    <div class="hero__actions reveal" style="--d: 240ms">
+                        <a href="#projects" class="btn btn--lamp">ดูผลงาน</a>
+                        <a :href="RESUME_TH" target="_blank" rel="noopener" class="btn btn--ghost">Resume (TH)</a>
+                        <a :href="RESUME_EN" target="_blank" rel="noopener" class="btn btn--ghost">Resume (EN)</a>
+                        <a :href="GITHUB" target="_blank" rel="noopener" class="btn btn--icon" aria-label="GitHub">
+                            <GithubOutlined />
+                        </a>
                     </div>
+                </div>
 
-                    <!-- <div class="m-5" v-if="dataMyself.length > 0">
-                        <a-input-group compact>
-                            <a-button shape="round" size="middle" class="btn-ai" @click="activeAI = !activeAI;">
-                                <span v-if="activeAI === false">🤖🚀 AI ติดต่อด้วยข้อความ <span
-                                        class="text-red-700 text-base font-bold ml-2">NEW</span></span>
-                                <span v-if="activeAI === true">🤖🚀 รายละเอียดข้อมูล</span>
-                            </a-button>
-                        </a-input-group>
-                    </div> -->
-
-                    <a-row :gutter="[0, 15]" class="m-5" v-if="isHidden === true && dataMyself.length == 0">
-                        <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                            <a-skeleton active />
-                        </a-col>
-                        <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                            <a-skeleton active />
-                        </a-col>
-                        <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                            <a-skeleton active />
-                        </a-col>
-                    </a-row>
-
-                    <div class="m-5" :class="{ 'fade-in-myself': dataMyself.length > 0 }">
-                        <div v-for="dm in dataMyself">
-                            <legend class="px-2 pt-5">My Profile</legend>
-                            <a-divider v-if="dataMyself.length > 0" class="mt-5">
-                                <span class="text-sm dark:text-white text-white">ข้อมูลส่วนตัว</span>
-                            </a-divider>
-                            <a-row :gutter="[10, 10]">
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <UserOutlined class="text-purple-500" />&nbsp; ชื่อผู้ใช้: <span>
-                                        {{ dm.Username }}
-                                    </span>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <IdcardOutlined class="text-orange-500" />&nbsp; ชื่อจริง: <span>
-                                        {{ dm.Firstname }} {{ dm.Lastname }}
-                                    </span>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <SmileOutlined class="text-yellow-500" />&nbsp; ชื่อเล่น: <span>
-                                        {{ dm.Nickname }}
-                                    </span>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <CalendarOutlined class="text-blue-500" />&nbsp; วันเกิด: <span>
-                                        {{ new Date(dm.BirthDay).toLocaleDateString('en-GB') }}
-                                    </span>
-                                </a-col>
-                                <!-- <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <CreditCardOutlined class="text-green-500" />&nbsp; บัตรประชาชน: <span>
-                                        {{ dm.IDCard }}
-                                    </span>
-                                </a-col> -->
-                            </a-row>
-
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="text-sm dark:text-white text-white">พื้นฐานความสามารถ</span>
-                            </a-divider>
-
-                            <div>
-                                <a-tag color="green" class="m-1">Fullstack Develops</a-tag>
-                                <a-tag color="red" class="m-1">API</a-tag>
-                                <a-tag color="blue" class="m-1">Frontend</a-tag>
-                                <a-tag color="orange" class="m-1">Backend</a-tag>
-                                <a-tag color="cyan" class="m-1">MySQL</a-tag>
-                                <a-tag color="green" class="m-1">MQL(NoSQL)</a-tag>
-                                <a-tag color="blue" class="m-1">Docker</a-tag>
-                                <a-tag color="geekblue" class="m-1">Kubernetes</a-tag>
-                                <a-tag color="blue" class="m-1">PostgreSQL</a-tag>
-                                <a-tag color="purple" class="m-1">Socket.IO</a-tag>
-                                <a-tag color="orange" class="m-1">AWS (WAF, RDS)</a-tag>
-                            </div>
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="text-sm dark:text-white text-white">Framework&UI ที่ใช้ในการพัฒนา</span>
-                            </a-divider>
-                            <a-tag color="green" class="m-1">
-                                Nuxt.JS
-                            </a-tag>
-                            <a-tag color="green" class="m-1">
-                                Nuxt UI
-                            </a-tag>
-                            <br />
-                            <a-tag color="blue" class="m-1">
-                                Vue.JS
-                            </a-tag>
-                            <a-tag color="blue" class="m-1">
-                                Vuetify 2 & 3
-                            </a-tag>
-                            <a-tag color="green" class="m-1">
-                                Pinia
-                            </a-tag>
-                            <a-tag color="red" class="m-1">
-                                Ant Design
-                            </a-tag>
-                            <a-tag color="blue" class="m-1">
-                                Tailwind CSS
-                            </a-tag>
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="text-sm dark:text-white text-white">ภาษาที่ใช้ในการพัฒนา (FrontEnd)</span>
-                            </a-divider>
-                            <div>
-                                <a-tag color="black" class="m-1 !text-white">
-                                    <CodeOutlined /> HTML
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-white">
-                                    <CodeOutlined /> CSS
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-yellow-300">
-                                    <CodeOutlined /> Java Script
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-blue-200">
-                                    <CodeOutlined /> Type Script
-                                </a-tag>
-                            </div>
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="text-sm dark:text-white text-white">ภาษาที่ใช้ในการพัฒนา (BackEnd)</span>
-                            </a-divider>
-                            <div>
-                                <a-tag color="black" class="m-1 !text-yellow-300">
-                                    <CodeOutlined /> Java Script
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-blue-200">
-                                    <CodeOutlined /> Type Script
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-red-200">
-                                    <DatabaseOutlined /> SQL
-                                </a-tag>
-                                <a-tag color="black" class="m-1 !text-green-200">
-                                    <DatabaseOutlined /> NoSQL
-                                </a-tag>
-                            </div>
-
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="dark:text-white text-white">ติดต่อส่วนตัว</span></a-divider>
-
-                            <a-row :gutter="[10, 10]">
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <FacebookOutlined class="text-blue-400" />&nbsp; เฟซบุ๊ก: &nbsp;
-                                    <a class="text-blue-400" :href="`https://www.facebook.com/SaHott/`" target="_blank">
-                                        {{ dm.Facebook }}
-                                    </a>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <MessageOutlined class="text-green-400" />&nbsp; ไอดีไลน์: &nbsp;
-                                    <a :href="`https://line.me/ti/p/~${dm.Line}`" target="_blank" class="text-blue-400">
-                                        {{ dm.Line }}
-                                    </a>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <PhoneOutlined class="text-blue-400" />&nbsp; เบอร์โทร: &nbsp;
-                                    <a :href="`tel:${dm.Phone}`" class="text-blue-400">
-                                        {{ dm.Phone }}
-                                    </a>
-                                </a-col>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="flex items-center">
-                                    <MailOutlined class="text-red-400" />&nbsp; อีเมล: &nbsp;
-                                    <a class="text-blue-400" href="mailto:{{ dm.Email }}">
-                                        {{ dm.Email }}
-                                    </a>
-                                </a-col>
-                            </a-row>
-
-                            <a-divider v-if="dataMyselfProgram.length > 0" class="mt-5">
-                                <span class="dark:text-white text-white">ประวัติ (Resume)</span>
-                            </a-divider>
-
-                            <a-row>
-                                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24"
-                                    class="flex justify-left items-left">
-                                    <FilePdfOutlined class="text-red-500" />&nbsp; เปิด: &nbsp;
-                                    <a href="https://drive.google.com/file/d/14aHjxkb_sALyWH-uzY7Fp8LDloXQa_n6/view?usp=sharing"
-                                        target="_blank" class="text-red-500">
-                                        Resume (TH)
-                                    </a>&nbsp;|&nbsp;
-                                    <a href="https://drive.google.com/file/d/1CV6HzUMokevh34UzJLK_x6nDJqcLzExX/view?usp=sharing"
-                                        target="_blank" class="text-red-500">
-                                        Resume (EN)
-                                    </a>
-                                </a-col>
-                            </a-row>
-
+                <div class="hero__side reveal" style="--d: 320ms">
+                    <img src="/image/436464547_25506951142252229_7027954772834418892_n.jpg" alt="Tatchakorn Chomyong"
+                        class="hero__photo" width="220" height="220" />
+                    <dl class="now">
+                        <div class="now__row">
+                            <dt>ตอนนี้ทำงานที่</dt>
+                            <dd>SCGJWD <span>Software Developer</span></dd>
                         </div>
-                    </div>
-                </a-layout-sider>
-            </a-col>
-
-            <a-col v-if="dataMyself.length > 0" :xs="24" :sm="24" :md="15" :lg="19" :xl="19"
-                :class="{ 'fade-in-myprogram': dataMyself.length > 0 }">
-                <a-row :gutter="[0, 15]" class="m-5 dark:text-white text-white">
-                    <a-col :xs="24" :sm="24" :md="18" :lg="18" :xl="18" class="flex flex-col justify-between">
-                        <template #default>
-                            <p class="text-lg font-bold pt-2">
-                                สิ่งที่ชอบในการเขียนโปรแกรม
-                            </p>
-                            <span class="mt-5 text-base" style="text-indent: 1rem;">
-                                {{ displayTextContain }}
-                            </span>
-                            <a-divider v-if="dataMyself.length > 0" class="mt-5"><span
-                                    class="dark:text-white text-white">RESUME</span></a-divider>
-
-                            <a-row :gutter="[15, 15]" class="pt-5">
-                                <a-col :xs="13" :sm="13" :md="13" :lg="6" :xl="6">
-                                    <div class="flex justify-end items-center space-x-3 cursor-pointer"
-                                        @click="winOpen('https://drive.google.com/file/d/14aHjxkb_sALyWH-uzY7Fp8LDloXQa_n6/view?usp=sharing')">
-                                        <FilePdfOutlined class="text-red-500" style="font-size: 5rem;" />
-                                    </div>
-                                </a-col>
-                                <a-col :xs="11" :sm="11" :md="11" :lg="18" :xl="18" class="self-center">
-                                    <div class="flex justify-start items-center space-x-3">
-                                        <div>
-                                            <h1 class="dark:text-white text-white text-4xl font-bold space-y-1">RESUME
-                                            </h1>
-                                            <br />
-                                            <h1 class="dark:text-white text-white text-xl font-bold space-y-1">
-                                                TATCHAKORN CHOMYONG
-                                            </h1>
-                                        </div>
-                                    </div>
-                                </a-col>
-                            </a-row>
-                        </template>
-                    </a-col>
-
-                    <a-col :xs="24" :sm="24" :md="24" :lg="6" :xl="6">
-                        <a-row :gutter="[0, 15]">
-                            <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                                <a-card class="shadow-md" hoverable>
-                                    <template #title>
-                                        <div class="card-title">
-                                            <img src="https://kentac.org.uk/wp-content/uploads/2016/10/calendar-icon-blue_sm.png"
-                                                class="w-24 my-2 mr-2" style="border-radius: 5%;" />
-                                            <span class="text-lg font-bold">Timeline</span>
-                                        </div>
-                                    </template>
-                                    <template #extra>
-                                        <a-button type="primary" shape="round" size="middle">
-                                            {{ moment.duration(moment(new Date()).diff(moment('2023-05-22'))).years()
-                                            }}
-                                            ปี
-                                            {{ moment.duration(moment(new Date()).diff(moment('2023-05-22'))).months()
-                                            }}
-                                            เดือน
-                                            {{ moment.duration(moment(new Date()).diff(moment('2023-05-22'))).days()
-                                            }}
-                                            วัน
-                                        </a-button>
-                                    </template>
-                                    <template #default>
-                                        <a-timeline>
-                                            <a-timeline-item v-for="(event, index) in dataTimeLine" :key="index">
-                                                <h3 class="font-bold">{{ event.Year }}</h3>
-                                                <p v-for="(dataSub, indexSub) in event.Program_Success">{{ (indexSub +
-                                                    1) +
-                                                    '. '
-                                                    +
-                                                    dataSub }}</p>
-                                            </a-timeline-item>
-                                        </a-timeline>
-                                    </template>
-                                </a-card>
-                            </a-col>
-                        </a-row>
-                    </a-col>
-                </a-row>
-
-                <div class="m-3 sm:m-5 bg-slate-600 rounded-xl p-3 sm:p-5 shadow-md">
-                    <a-tabs v-model:activeKey="idDesignTabsCompany" size="middle" type="card"
-                        :tabBarStyle="{ color: '#ffffff' }" @tabClick="moreDetail = 0;">
-                        <a-tab-pane v-for="company in companies" :key="company.key" :tab="company.name">
-                            <a-divider>
-                                <span class="dark:text-white text-white">โปรแกรมที่เคยพัฒนา</span>
-                            </a-divider>
-                            <div v-if="company.meta" class="flex flex-wrap gap-2 mb-4">
-                                <a-tag v-for="m in company.meta" :key="m" color="blue">{{ m }}</a-tag>
-                            </div>
-
-                            <a-row v-if="dataMyselfProgram.length > 0" :gutter="[16, 16]" class="fade-in-myprogram">
-                                <a-col v-for="program in programsOf(company.type)" :key="program.ID_Auto" :xs="24"
-                                    :sm="12" :xl="8">
-                                    <div class="project-card" :style="{ borderTopColor: company.color }">
-                                        <div class="project-card__media">
-                                            <img :src="program.Program_Image" :alt="program.Program_Name"
-                                                loading="lazy" @error="onImgError" />
-                                        </div>
-                                        <div class="project-card__body">
-                                            <h3 class="project-card__title" :title="program.Program_Name">
-                                                {{ program.Program_Name }}
-                                            </h3>
-                                            <p class="project-card__desc">{{ program.Program_Description }}</p>
-                                            <div v-if="programTags[program.ID_Auto]" class="flex flex-wrap gap-1 mt-3">
-                                                <a-tag v-for="t in programTags[program.ID_Auto]" :key="t" color="blue"
-                                                    class="!m-0">{{ t }}</a-tag>
-                                            </div>
-                                        </div>
-                                        <div class="project-card__footer">
-                                            <a-button type="primary" shape="round" block
-                                                @click="isLoading = true; moreDetail = program.ID_Auto; handleCardClick(PinCode, program.ID_Auto, program)">
-                                                ดูรายละเอียด
-                                            </a-button>
-                                        </div>
-                                    </div>
-                                </a-col>
-                            </a-row>
-
-                            <a-row v-else-if="activeApple" :gutter="[16, 16]">
-                                <a-col v-for="n in 3" :key="n" :xs="24" :sm="12" :xl="8">
-                                    <a-skeleton active />
-                                </a-col>
-                            </a-row>
-                        </a-tab-pane>
-                    </a-tabs>
-                </div>
-
-                <a-divider id="scrollTo" v-if="moreDetail > 0">
-                    <span class="dark:text-white text-white">ข้อมูลระบบ</span>
-                </a-divider>
-
-                <div v-for="dmp, i in dataMyselfProgram" :key="dmp.ID_Auto">
-                    <a-row v-if="moreDetail == dmp.ID_Auto" :gutter="[24, 16]" class="detail-more-fadein text-white m-3">
-                        <a-col :xs="24" :md="10" style="align-content: center;" class="mb-6">
-                            <div class="img-program-detail-main">
-                                <img :src="dmp.Program_Image" class="img-program-detail" :alt="dmp.Program_Name"
-                                    @error="onImgError" />
-                            </div>
-                            <div id="chart">
-                                <apexchart v-if="data.series[0].data.length > 0" type="bar" height="230"
-                                    :options="data.chartOptions" :series="data.series">
-                                </apexchart>
-                            </div>
-                        </a-col>
-                        <a-col :xs="24" :md="14">
-                            <h1 class="text-xl font-bold flex flex-wrap items-center gap-2">
-                                เว็บไซต์: {{ dmp.Program_Name }}
-                                <CheckCircleFilled class="text-green-500" />
-                                <a-button v-if="dmp.ID_Auto < 6" @click="openExam = true; idExamJobs = i;" type="primary" shape="round"
-                                    size="middle">
-                                    ตัวอย่าง
-                                </a-button>
-                            </h1>
-                            <span>
-                                <p class="whitespace-pre-line mt-3">{{ dmp.Program_Description }}</p>
-                            </span>
-                            <div>
-                                <a-divider v-if="moreDetail > 0" class="mt-5"><span
-                                        class="dark:text-white text-white">ส่วนเสริมที่ใช้ในระบบ</span></a-divider>
-
-                                <div class="p-2" v-if="moreDetail > 0">
-                                    <a-collapse v-model:activeKey="activeKey" class="dark:bg-gray-500">
-                                        <a-collapse-panel v-for="dmd, i in dataMyselfDetail" :key="i">
-                                            <template #header>
-                                                <div class="flex items-center">
-                                                    <StarOutlined class="text-amber-600" />&nbsp;
-                                                    <span class="dark:text-white text-white">{{ dmd.User_Detail
-                                                        }}</span>
-                                                </div>
-                                            </template>
-                                            <div>
-                                                {{ i + 1 + '. ' + dmd.User_Description }}
-                                            </div>
-                                        </a-collapse-panel>
-                                    </a-collapse>
-                                </div>
-                            </div>
-                        </a-col>
-                    </a-row>
-                </div>
-
-                <div class="mx-3 sm:mx-5 pb-5">
-                    <a-divider><span class="dark:text-white text-white">เครื่องมือที่ใช้พัฒนา
-                            สำหรับเว็บไซต์นี้</span></a-divider>
-                    <div class="bg-white shadow-md rounded-xl p-5 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-4">
-                        <div v-for="tool in siteTools" :key="tool.name" class="flex flex-col items-center">
-                            <img :src="tool.icon" :alt="tool.name" class="w-12 h-12 object-contain" loading="lazy" />
-                            <span class="text-sm font-medium mt-2 text-slate-700">{{ tool.name }}</span>
+                        <div class="now__row">
+                            <dt>Side project</dt>
+                            <dd><a href="#deskside">Deskside Office</a> <span>ทีม AI agent ในออฟฟิศจำลอง</span></dd>
                         </div>
-                    </div>
+                    </dl>
                 </div>
-            </a-col>
-        </a-row>
+            </section>
 
-        <a-row v-if="dataMyself.length > 0">
-            <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="text-center">
-                <footer class="py-5 bg-gray-800 text-white">
-                    <div>
-                        <p class="text-sm">© {{ new Date().getFullYear() }} Tatchakorn Chomyong Portfolio.</p>
-                        <p class="text-sm">
-                            Built with <a href="https://vuejs.org/" target="_blank" class="text-blue-400">Vue.js</a>
-                            and <a href="https://antdv.com/" target="_blank" class="text-blue-400">Ant Design Vue</a>.
-                            <span class="text-sm">
-                                Frontend deployed on <a href="https://vercel.com/" target="_blank"
-                                    class="text-blue-400">Vercel</a>,
-                                Backend API (Nuxt server routes) on <a href="https://vercel.com/" target="_blank"
-                                    class="text-blue-400">Vercel</a>,
-                                Database powered by <a href="https://www.pingcap.com/tidb/" target="_blank"
-                                    class="text-blue-400">TiDB</a>.
-                            </span>
+            <!-- Deskside Office (featured) -->
+            <section id="deskside" class="deskside">
+                <div class="wrap">
+                    <div class="deskside__head">
+                        <div class="chips">
+                            <span class="chip chip--lamp">โปรเจกต์ที่ผมพัฒนาเอง</span>
+                            <span class="chip">Open source, MIT</span>
+                        </div>
+                        <h2 class="deskside__title">Deskside Office</h2>
+                        <p class="deskside__lede">
+                            ออฟฟิศจำลองแบบ isometric ที่ Claude Code agents ทำงานเป็นทีม แต่ละตัวนั่งโต๊ะทำงานในโฟลเดอร์โปรเจกต์จริงบนเครื่องเรา
+                            เราเดินไปสั่งงาน ดูมันทำ อ่าน diff แล้วกดอนุมัติ เหมือนคุมทีมโดยไม่ต้องสลับหน้าต่าง terminal
                         </p>
+                        <div class="deskside__actions">
+                            <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="btn btn--lamp">
+                                <GithubOutlined /> ดูโค้ดบน GitHub
+                            </a>
+                            <a :href="`${DESKSIDE_REPO}/releases/latest`" target="_blank" rel="noopener"
+                                class="btn btn--ghost">
+                                <WindowsOutlined /> ดาวน์โหลดสำหรับ Windows
+                            </a>
+                        </div>
                     </div>
-                </footer>
-            </a-col>
-        </a-row>
 
+                    <figure class="shot shot--main">
+                        <img src="/images/deskside/office.th.jpg" width="1440" height="860"
+                            alt="ออฟฟิศใน Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่งที่มุมขวา" />
+                        <figcaption>agent ยกมือขออนุญาตก่อนรันคำสั่งใหม่ เรากดอนุมัติ อนุญาตตลอด หรือไม่อนุญาตได้จากการ์ดด้านขวา</figcaption>
+                    </figure>
 
-        <a-modal v-model:visible="openExam" width="750px"
-            title="***แสดงเป็นข้อมูลประกอบ ให้เห็นการทำงานบางส่วนของระบบ*** (ข้อมูลเพื่อประกอบเท่านั้น)"
-            @cancel="openExam = false">
-            <a-row :gutter="[0, 105]">
-                <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
-                    <a-divider class="m-2" />
+                    <div class="flow">
+                        <h3 class="flow__title">งานหนึ่งชิ้น เดินผ่าน 5 ขั้น</h3>
+                        <ol class="flow__steps">
+                            <li v-for="step in desksideFlow" :key="step.name">
+                                <strong>{{ step.name }}</strong>
+                                <span>{{ step.text }}</span>
+                            </li>
+                        </ol>
+                    </div>
 
-                    <ExamJobsMaps v-if="idExamJobs === 0" />
-                    <Caldebt v-if="idExamJobs === 1" />
-                    <UserEncrypt v-if="idExamJobs === 2" />
-                    <JJSaleAsset v-if="idExamJobs === 3" />
-                    <WInsurance v-if="idExamJobs === 4" />
+                    <div class="built">
+                        <h3 class="built__title">สิ่งที่ผมออกแบบและเขียนเองทั้งหมด</h3>
+                        <ul class="built__list">
+                            <li v-for="item in desksideBuilt" :key="item.title">
+                                <component :is="item.icon" class="built__icon" />
+                                <div>
+                                    <h4>{{ item.title }}</h4>
+                                    <p>{{ item.text }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
 
-                </a-col>
-            </a-row>
-            <template #footer></template>
+                    <div class="gallery">
+                        <figure class="shot">
+                            <img src="/images/deskside/board.th.webp" loading="lazy" width="2640" height="1760"
+                                alt="บอร์ดงาน: โน้ตถึง AI ขั้นตอนที่ AI ทำ และคอลัมน์งานของเพื่อนร่วมทีมแต่ละคน" />
+                            <figcaption>บอร์ดงาน: บอก AI ว่าจะแบ่งงานยังไง ย้ายการ์ดเองได้ แล้วส่งให้ทีม</figcaption>
+                        </figure>
+                        <figure class="shot">
+                            <img src="/images/deskside/web-to-team.th.webp" loading="lazy" width="2400" height="2096"
+                                alt="งานหนึ่งชิ้นจากแถวในหน้าเว็บ ผ่าน Chrome extension ไปเป็นการ์ดบนบอร์ด จนถึงโต๊ะของ agent" />
+                            <figcaption>จากแถวในหน้า task tracker ผ่าน Chrome extension ไปถึงโต๊ะของ agent</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="stack">
+                        <span class="stack__label">สร้างด้วย</span>
+                        <span v-for="t in desksideStack" :key="t" class="chip">{{ t }}</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="section wrap">
+                <div class="section__head">
+                    <h2>ประสบการณ์ทำงาน</h2>
+                    <p>รวม {{ experience }} เริ่มงานแรก พฤษภาคม 2566</p>
+                </div>
+                <ol class="timeline">
+                    <li v-for="job in jobs" :key="job.company" class="timeline__item"
+                        :style="{ '--c': job.color }">
+                        <div class="timeline__when">{{ job.period }}</div>
+                        <div class="timeline__body">
+                            <h3>{{ job.company }}</h3>
+                            <p class="timeline__role">{{ job.role }}</p>
+                            <ul>
+                                <li v-for="w in job.work" :key="w">{{ w }}</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="section wrap">
+                <div class="section__head">
+                    <h2>ผลงานที่เคยพัฒนา</h2>
+                    <p>ระบบที่ใช้งานจริงในองค์กร กดที่การ์ดเพื่อดูรายละเอียดและเทคโนโลยีที่ใช้</p>
+                </div>
+
+                <div class="filters" role="tablist" aria-label="กรองตามบริษัท">
+                    <button v-for="f in filters" :key="f.key" role="tab" :aria-selected="filter === f.key"
+                        class="filter" :class="{ 'filter--on': filter === f.key }" @click="filter = f.key">
+                        {{ f.name }}
+                        <span class="filter__count">{{ countOf(f.key) }}</span>
+                    </button>
+                </div>
+
+                <div v-if="loadError" class="state">
+                    <p>โหลดข้อมูลผลงานไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองใหม่</p>
+                    <button class="btn btn--ghost" @click="loadProfile">โหลดอีกครั้ง</button>
+                </div>
+
+                <div v-else class="grid">
+                    <template v-if="loading">
+                        <div v-for="n in 3" :key="n" class="card card--skeleton" aria-hidden="true"></div>
+                    </template>
+                    <template v-else>
+                    <button v-for="p in visiblePrograms" :key="p.ID_Auto" class="card"
+                        :style="{ '--c': companyOf(p.type).color }" @click="openProject(p)">
+                        <div class="card__media">
+                            <img :src="p.Program_Image" alt="" loading="lazy" @error="onImgError" />
+                        </div>
+                        <div class="card__body">
+                            <span class="card__company">{{ companyOf(p.type).name }}</span>
+                            <h3 class="card__title">{{ p.Program_Name }}</h3>
+                            <p class="card__desc">{{ p.Program_Description }}</p>
+                        </div>
+                        <span class="card__more">ดูรายละเอียด</span>
+                    </button>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="section wrap">
+                <div class="section__head">
+                    <h2>ทักษะและเครื่องมือ</h2>
+                    <p>สิ่งที่ใช้ทำงานจริงในโปรเจกต์ด้านบน</p>
+                </div>
+                <dl class="skills">
+                    <div v-for="g in skills" :key="g.group" class="skills__row">
+                        <dt>{{ g.group }}</dt>
+                        <dd>
+                            <span v-for="s in g.items" :key="s" class="chip">{{ s }}</span>
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="contact">
+                <div class="wrap contact__inner">
+                    <div>
+                        <h2 class="contact__title">คุยเรื่องงานกันได้</h2>
+                        <p class="contact__text">สนใจงาน Full-stack ที่ได้แก้ปัญหาจริงและได้เรียนรู้ของใหม่ ติดต่อช่องทางไหนก็ได้ครับ</p>
+                    </div>
+                    <ul v-if="profile" class="contact__list">
+                        <li>
+                            <MailOutlined />
+                            <a :href="`mailto:${profile.Email}`">{{ profile.Email }}</a>
+                        </li>
+                        <li>
+                            <PhoneOutlined />
+                            <a :href="`tel:${profile.Phone}`">{{ formatPhone(profile.Phone) }}</a>
+                        </li>
+                        <li>
+                            <MessageOutlined />
+                            <a :href="`https://line.me/ti/p/~${profile.Line}`" target="_blank" rel="noopener">LINE: {{
+                                profile.Line }}</a>
+                        </li>
+                        <li>
+                            <FacebookOutlined />
+                            <a href="https://www.facebook.com/SaHott/" target="_blank" rel="noopener">{{
+                                profile.Facebook }}</a>
+                        </li>
+                        <li>
+                            <GithubOutlined />
+                            <a :href="GITHUB" target="_blank" rel="noopener">github.com/hut5830</a>
+                        </li>
+                        <li>
+                            <FilePdfOutlined />
+                            <span>
+                                <a :href="RESUME_TH" target="_blank" rel="noopener">Resume (TH)</a>
+                                <span class="sep">/</span>
+                                <a :href="RESUME_EN" target="_blank" rel="noopener">Resume (EN)</a>
+                            </span>
+                        </li>
+                    </ul>
+                    <ul v-else class="contact__list">
+                        <li v-for="n in 4" :key="n" class="line-skeleton" aria-hidden="true"></li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer wrap">
+            <p>© {{ new Date().getFullYear() }} Tatchakorn Chomyong</p>
+            <p>สร้างด้วย Nuxt, Vue และ Tailwind CSS ฐานข้อมูล TiDB deploy บน Vercel</p>
+        </footer>
+
+        <!-- Project detail dialog -->
+        <Teleport to="body">
+            <div v-if="active" class="dialog" role="dialog" aria-modal="true" :aria-label="active.Program_Name"
+                @click.self="closeProject">
+                <div class="dialog__panel" :style="{ '--c': companyOf(active.type).color }">
+                    <button ref="closeBtn" class="dialog__close" aria-label="ปิด" @click="closeProject">
+                        <CloseOutlined />
+                    </button>
+                    <span class="card__company">{{ companyOf(active.type).name }}</span>
+                    <h3 class="dialog__title">{{ active.Program_Name }}</h3>
+                    <p class="dialog__desc">{{ active.Program_Description }}</p>
+
+                    <h4 class="dialog__sub">เทคโนโลยีและหน้าที่ในระบบ</h4>
+                    <ul v-if="detailLoading" class="dialog__details">
+                        <li v-for="n in 3" :key="n" class="line-skeleton" aria-hidden="true"></li>
+                    </ul>
+                    <ul v-else-if="details.length" class="dialog__details">
+                        <li v-for="d in details" :key="d.row_num">
+                            <strong>{{ d.User_Detail }}</strong>
+                            <span>{{ d.User_Description }}</span>
+                        </li>
+                    </ul>
+                    <p v-else class="dialog__empty">ยังไม่มีรายละเอียดเพิ่มเติมของระบบนี้</p>
+
+                    <button v-if="demoOf(active.ID_Auto) !== null" class="btn btn--lamp"
+                        @click="demoId = demoOf(active.ID_Auto)">
+                        เปิดตัวอย่างการทำงาน
+                    </button>
+                </div>
+            </div>
+        </Teleport>
+
+        <a-modal :open="demoId !== null" width="750px" :footer="null" @cancel="demoId = null"
+            title="ตัวอย่างการทำงานบางส่วนของระบบ (ข้อมูลจำลอง)">
+            <ExamJobsMaps v-if="demoId === 0" />
+            <Caldebt v-if="demoId === 1" />
+            <UserEncrypt v-if="demoId === 2" />
+            <JJSaleAsset v-if="demoId === 3" />
+            <WInsurance v-if="demoId === 4" />
         </a-modal>
 
-        <Welcome v-if="dataMyself.length > 0" />
+        <AI />
         <Analytics />
-        <NotiBasic v-if="activeApple && dataMyself.length > 0" />
-        <Loading :isLoading="isLoading" />
     </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { Analytics } from '@vercel/analytics/nuxt';
-import { CheckCircleFilled, StarOutlined } from '@ant-design/icons-vue';
-import { message } from 'ant-design-vue';
-import { ExamJobsMaps } from '#components';
-import Caldebt from '~/components/ExamJobs/Caldebt.vue';
-import UserEncrypt from '~/components/ExamJobs/UserEncrypt.vue';
-import JJSaleAsset from '~/components/ExamJobs/JJSaleAsset.vue';
-import WInsurance from '~/components/ExamJobs/WInsurance.vue';
-import VueApexCharts from "vue3-apexcharts";
-import ApexCharts from "apexcharts";
-import { RobotOutlined } from '@ant-design/icons-vue';
-import moment from 'moment';
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { Analytics } from '@vercel/analytics/nuxt'
+import {
+    GithubOutlined, WindowsOutlined, MailOutlined, PhoneOutlined, MessageOutlined, FacebookOutlined,
+    FilePdfOutlined, CloseOutlined, AppstoreOutlined, SafetyCertificateOutlined, TeamOutlined,
+    ChromeOutlined, DollarOutlined, MobileOutlined,
+} from '@ant-design/icons-vue'
+import { ExamJobsMaps } from '#components'
+import Caldebt from '~/components/ExamJobs/Caldebt.vue'
+import UserEncrypt from '~/components/ExamJobs/UserEncrypt.vue'
+import JJSaleAsset from '~/components/ExamJobs/JJSaleAsset.vue'
+import WInsurance from '~/components/ExamJobs/WInsurance.vue'
 
-const apexchart = VueApexCharts;
-const base_url = useRuntimeConfig().public.apiBaseUrl;
-const dataMyself = ref<any>([])
-const dataMyselfProgram = ref<any>([])
-const dataMyselfDetail = ref<any>([])
-const idDesignProgram = ref<number>(1)
-const idDesignTabsCompany = ref<string>('3')
-const companies = [
-    { key: '3', name: 'SCGJWD', type: 3, color: '#dc2626', meta: ['ตำแหน่ง: Software Developer', '15/01/2569 - ปัจจุบัน'] },
-    { key: '1', name: 'JMT Network Services', type: 1, color: '#2563eb' },
-    { key: '2', name: 'PTT Digital', type: 2, color: '#0ea5e9', meta: ['สิ้นสุด 12/01/2569'] },
-]
-const programTags: Record<number, string[]> = {
-    6: ['Backend', 'Node.js', 'Express', 'Redis', 'MongoDB'],
-    7: ['TypeScript', 'Node.js', 'Nuxt/Vue', 'Pinia', 'PostgreSQL', 'Socket.IO', 'AWS', 'Docker'],
+useHead({
+    title: 'Tatchakorn Chomyong | Full-stack Developer',
+    htmlAttrs: { lang: 'th' },
+    meta: [
+        { name: 'description', content: 'Portfolio ของ Tatchakorn Chomyong นักพัฒนา Full-stack และผู้สร้าง Deskside Office' },
+    ],
+})
+
+const GITHUB = 'https://github.com/hut5830'
+const DESKSIDE_REPO = 'https://github.com/hut5830/deskside-office'
+const RESUME_TH = 'https://drive.google.com/file/d/14aHjxkb_sALyWH-uzY7Fp8LDloXQa_n6/view?usp=sharing'
+const RESUME_EN = 'https://drive.google.com/file/d/1CV6HzUMokevh34UzJLK_x6nDJqcLzExX/view?usp=sharing'
+const CAREER_START = new Date('2023-05-22')
+
+// ---------- Static content ----------
+const companies: Record<string, { name: string; color: string }> = {
+    '3': { name: 'SCGJWD', color: '#ff6b6b' },
+    '2': { name: 'PTT Digital', color: '#38bdf8' },
+    '1': { name: 'JMT Network Services', color: '#6ea2ff' },
 }
-const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons'
-const siteTools = [
-    { name: 'Nuxt', icon: `${DEVICON}/nuxtjs/nuxtjs-original.svg` },
-    { name: 'Vue.js', icon: `${DEVICON}/vuejs/vuejs-original.svg` },
-    { name: 'MySQL', icon: `${DEVICON}/mysql/mysql-original.svg` },
-    { name: 'Redis', icon: `${DEVICON}/redis/redis-original.svg` },
-    { name: 'MongoDB', icon: `${DEVICON}/mongodb/mongodb-original.svg` },
-    { name: 'Docker', icon: `${DEVICON}/docker/docker-original.svg` },
-    { name: 'Kubernetes', icon: `${DEVICON}/kubernetes/kubernetes-original.svg` },
-    { name: 'GitHub', icon: `${DEVICON}/github/github-original.svg` },
-    { name: 'Vercel', icon: `${DEVICON}/vercel/vercel-original.svg` },
+const companyOf = (type: string | number) => companies[String(type)] ?? { name: '', color: '#9aa6c4' }
+
+const filters = [
+    { key: 'all', name: 'ทั้งหมด' },
+    { key: '3', name: 'SCGJWD' },
+    { key: '2', name: 'PTT Digital' },
+    { key: '1', name: 'JMT' },
 ]
-const programsOf = (type: number) => dataMyselfProgram.value.filter((p: any) => Number(p.type) === type)
+
+const jobs = [
+    {
+        company: 'SCGJWD', color: '#ff6b6b', period: 'ม.ค. 2569 – ปัจจุบัน', role: 'Software Developer',
+        work: [
+            'ระบบบริหารลานจอดรถ Isuzu 3 ไซต์ พัฒนาทั้ง API และเว็บ ตั้งแต่รถเข้าลานจนรถออกลาน',
+            'ย้ายฐานข้อมูลจาก MSSQL ไป PostgreSQL พร้อมทำ ETL ข้อมูลเก่า',
+            'แก้ปัญหาบน production เช่น WAF บล็อก request ใหญ่, WebSocket proxy และรายงานที่ timeout',
+        ],
+    },
+    {
+        company: 'PTT Digital', color: '#38bdf8', period: '2568 – ม.ค. 2569', role: 'Backend Developer',
+        work: ['PTT Logistics: ติดตามรถขนส่งแบบ realtime และย้อนหลังรายวัน ทำงานร่วมกับอุปกรณ์ในรถ'],
+    },
+    {
+        company: 'JMT Network Services', color: '#6ea2ff', period: 'พ.ค. 2566 – 2568', role: 'Full-stack Developer',
+        work: [
+            'Tracking: ติดตามงานบนแผนที่ อนุมัติผล และ dashboard รายเดือน',
+            'กฎหมาย คำนวณหนี้สิน: ตารางผ่อนชำระและออกเอกสาร PDF',
+            'UserMonitor, JJ Properties และ Waijai ประกันภัย (back office)',
+        ],
+    },
+]
+
+const desksideFlow = [
+    { name: 'รับงาน', text: 'สอนหน้าเว็บให้ AI อ่านครั้งเดียว งานจะเข้ามาเองทุกเช้า' },
+    { name: 'วางแผน', text: 'AI เสนอว่าใครทำ งานใหญ่แค่ไหน และทำอะไรก่อน' },
+    { name: 'ลงมือ', text: 'มีแผนก่อนแตะไฟล์ และถามก่อนรันคำสั่งใหม่ทุกครั้ง' },
+    { name: 'ตรวจ', text: 'QA ตรวจก่อนถึงมือเรา แล้วเราอนุมัติหรือ undo ทั้งงาน' },
+    { name: 'ปิดงาน', text: 'ส่งสรุปกลับไปที่หน้างาน และกรอก log work ให้' },
+]
+
+const desksideBuilt = [
+    {
+        icon: AppstoreOutlined, title: 'ออฟฟิศ 2.5D และ 3D',
+        text: 'agent แต่ละตัวเป็นตัวละครนั่งโต๊ะ เดินด้วย WASD กด E เพื่อคุย กด F เพื่อดู diff สร้างด้วย three.js',
+    },
+    {
+        icon: SafetyCertificateOutlined, title: 'ขออนุญาตก่อนรันคำสั่ง',
+        text: 'คำสั่งที่ยังไม่อนุญาตจะรอเรากดผ่าน MCP ทั้งบนจอและบนมือถือ และ undo งานทั้งชิ้นได้ในคลิกเดียว',
+    },
+    {
+        icon: TeamOutlined, title: 'ทีมที่แบ่งบทบาทกัน',
+        text: 'tech lead แตกงานใหญ่ QA ตรวจงานก่อนส่ง มีประชุมวางแผน และรันเทสต์หลังทุกการแก้ไข',
+    },
+    {
+        icon: ChromeOutlined, title: 'Chrome extension',
+        text: 'ดึงงานจาก task tracker ที่ใช้อยู่แล้ว คลิกขวาเปลี่ยนข้อความเป็นงาน และวางสรุปกลับในช่องคอมเมนต์',
+    },
+    {
+        icon: DollarOutlined, title: 'คุมค่าใช้จ่าย',
+        text: 'เลือกโมเดลตามงาน แชตใช้ Sonnet ประชุมใช้ Haiku และเห็นค่าใช้จ่ายของแต่ละคนในทีม',
+    },
+    {
+        icon: MobileOutlined, title: 'มือถือเป็นรีโมต',
+        text: 'สแกน QR ผ่าน Wi-Fi หรือ Tailscale รองรับ 9 ภาษา มี installer สำหรับ Windows และข้อมูลทั้งหมดอยู่ในเครื่อง',
+    },
+]
+
+const desksideStack = ['Node.js', 'three.js', 'Claude Code', 'MCP', 'Chrome Extension', 'PWA']
+
+const skills = [
+    { group: 'Frontend', items: ['Vue.js', 'Nuxt', 'Pinia', 'TypeScript', 'Vuetify 2 และ 3', 'Ant Design', 'Nuxt UI', 'Tailwind CSS'] },
+    { group: 'Backend', items: ['Node.js', 'Express', 'REST API', 'Socket.IO', 'JavaScript'] },
+    { group: 'ฐานข้อมูล', items: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'Redis'] },
+    { group: 'DevOps และ Cloud', items: ['Docker', 'Kubernetes', 'AWS (WAF, RDS)', 'Vercel', 'Git'] },
+    { group: 'AI tooling', items: ['Claude Code', 'MCP', 'AI agents'] },
+]
+
+// ---------- Experience ----------
+const experience = computed(() => {
+    const now = new Date()
+    let months = (now.getFullYear() - CAREER_START.getFullYear()) * 12 + (now.getMonth() - CAREER_START.getMonth())
+    if (now.getDate() < CAREER_START.getDate()) months--
+    const y = Math.floor(months / 12)
+    const m = months % 12
+    return m ? `${y} ปี ${m} เดือน` : `${y} ปี`
+})
+
+// ---------- Data ----------
+const profile = ref<any>(null)
+const programs = ref<any[]>([])
+const loading = ref(true)
+const loadError = ref(false)
+const pinCode = ref('')
+const filter = ref('all')
+
+const visiblePrograms = computed(() => {
+    const list = [...programs.value].sort((a, b) => Number(b.type) - Number(a.type) || b.ID_Auto - a.ID_Auto)
+    return filter.value === 'all' ? list : list.filter(p => String(p.type) === filter.value)
+})
+const countOf = (key: string) =>
+    key === 'all' ? programs.value.length : programs.value.filter(p => String(p.type) === key).length
+
+async function loadProfile() {
+    loading.value = true
+    loadError.value = false
+    try {
+        const me: any[] = await $fetch('/api/portfolio/mySelf', { method: 'POST', body: { Username: 'Hut5830' } })
+        profile.value = me[0] ?? null
+        pinCode.value = profile.value?.PinCode ?? ''
+        programs.value = await $fetch('/api/portfolio/mySelfPrograms', { method: 'POST', body: { PinCode: pinCode.value } })
+    } catch {
+        loadError.value = true
+    } finally {
+        loading.value = false
+    }
+}
+
+// ---------- Project dialog ----------
+const active = ref<any>(null)
+const details = ref<any[]>([])
+const detailLoading = ref(false)
+const closeBtn = ref<HTMLButtonElement | null>(null)
+const demoId = ref<number | null>(null)
+let lastFocus: HTMLElement | null = null
+
+// Demo components exist for the first five JMT systems (ID_Auto 1–5)
+const demoOf = (id: number) => (id >= 1 && id <= 5 ? id - 1 : null)
+
+async function openProject(p: any) {
+    lastFocus = document.activeElement as HTMLElement
+    active.value = p
+    details.value = []
+    detailLoading.value = true
+    document.body.style.overflow = 'hidden'
+    await nextTick()
+    closeBtn.value?.focus()
+    try {
+        details.value = await $fetch('/api/portfolio/mySelfDetail', {
+            method: 'POST',
+            body: { ID_Auto: p.ID_Auto, PinCode: pinCode.value },
+        })
+    } catch {
+        details.value = []
+    } finally {
+        detailLoading.value = false
+    }
+}
+function closeProject() {
+    active.value = null
+    document.body.style.overflow = ''
+    lastFocus?.focus()
+}
+
+// ---------- Helpers ----------
 function onImgError(e: Event) {
     const img = e.target as HTMLImageElement
     if (!img.src.endsWith('/images/projects/placeholder.svg')) img.src = '/images/projects/placeholder.svg'
 }
-const dataTimeLine = ref<any>([
-    {
-        Year: '(SCGJWD) 15/01/2569 - ปัจจุบัน',
-        Program_Of_Year: 'Software Developer',
-        Program_Success: [
-            'ระบบบริหารลานจอดรถ Isuzu (API + Web)'
-        ]
-    },
-    {
-        Year: '(PTT Digital) สิ้นสุด 12/01/2569',
-        Program_Of_Year: 'เริ่มต้นการทำงานในปีปัจจุบัน',
-        Program_Success: [
-            'ขนส่ง Logistics (Backend)'
-        ]
-    },
-    {
-        Year: '(JMT) ปี 2568 - 2568',
-        Program_Of_Year: 'เริ่มต้นการทำงานในปีแรก-ปีสอง (1 ปี 11 เดือน)',
-        Program_Success: [
-            'กฎหมาย คำนวณหนี้สิน'
-        ]
-    },
-    {
-        Year: '(JMT) ปี 2567 - 2568',
-        Program_Of_Year: 'เริ่มต้นการทำงานในปีแรก-ปีสอง',
-        Program_Success: [
-            'UserMonitor', 'Waijai ประกันภัย'
-        ]
-    },
-    {
-        Year: '(JMT) ปี 2566 - 2567',
-        Program_Of_Year: 'เริ่มต้นการทำงานในปีแรก',
-        Program_Success: [
-            'Tracking', 'JJ Properties'
-        ]
-    }
+const formatPhone = (p: string) => (p?.length === 10 ? `${p.slice(0, 3)}-${p.slice(3, 6)}-${p.slice(6)}` : p)
 
-])
-const Username = ref<string>('Hut5830')
-const activeKey = ref<string>('0')
-const PinCode = ref<string>('')
-const displayText = ref('');
-const displayTextContain = ref('');
-const intervalMessage = 'ยินดีต้อนรับสู่ Portfolio ของ Tatchakorn...';
-const intervalMessageContain = 'สนใจในการพัฒนาเว็บไซต์ และการเขียนโปรแกรมในส่วนของ Fullstack Develops เพราะชอบการที่จะเรียนรู้สิ่งใหม่ๆ ต้องการความท้าทายในการทำงานที่สนุกกับการทำงานไปด้วย ชอบการเรียนรู้เกี่ยวกับการเขียนโปรแกรมอยู่เสมอ ชอบการวิเคราะห์ปัญหาและแก้ไขปัญหา อยากได้โอกาสที่จะได้เรียนรู้และพัฒนาตัวเองให้ดีขึ้น และเติบโตไปพร้อมๆกับองค์กร...';
-const activeApple = ref<boolean>(false)
-const isLoading = ref<boolean>(false)
-const moreDetail = ref<number>(0)
-const isHidden = ref(false);
-const openExam = ref(false);
-const activeAI = ref(false);
-const idExamJobs = ref<number>();
-const data: any = {
-    series: [{
-        data: []
-    }],
-    chartOptions: {
-        chart: {
-            type: 'bar',
-            height: 300,
-            toolbar: {
-                show: false
-            },
-        },
-        plotOptions: {
-            bar: {
-                barHeight: '100%',
-                distributed: true,
-                horizontal: true,
-                dataLabels: {
-                    position: 'bottom'
-                },
-            }
-        },
-        colors: ['#33b2df', '#d4526e', '#13d8aa', '', '#A5978B', '#2b908f', '#f9a3a4', '#90ee7e',
-            '#f48024', '#69d2e7'
-        ],
-        dataLabels: {
-            enabled: true,
-            textAnchor: 'start',
-            style: {
-                colors: ['#fff']
-            },
-            formatter: function (val: any, opt: any) {
-                return opt.w.globals.labels[opt.dataPointIndex] + ":  " + val + '%'
-            },
-            offsetX: 0,
-            dropShadow: {
-                enabled: true
-            }
-        },
-        stroke: {
-            width: 1,
-            colors: ['#fff']
-        },
-        xaxis: {
-            categories: [],
-            labels: {
-                show: true,
-                style: {
-                    colors: ['#fff'],
-                    fontSize: '12px',
-                    fontFamily: 'Helvetica, Arial, sans-serif',
-                    fontWeight: 400,
-                    cssClass: 'apexcharts-xaxis-label'
-                }
-            },
-        },
-        legend: {
-            show: false
-        },
-        yaxis: {
-            labels: {
-                show: false
-            }
-        },
-        tooltip: {
-            enabled: false,
-            theme: 'dark',
-            x: {
-                show: false
-            },
-            y: {
-                title: {
-                    formatter: function () {
-                        return ''
-                    }
-                }
-            }
-        }
-    },
-}
+const scrolled = ref(false)
+const onScroll = () => { scrolled.value = window.scrollY > 24 }
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && active.value && demoId.value === null) closeProject() }
 
-async function getCongrat() {
-    isLoading.value = true
-    dataMyself.value = []
-    dataMyselfProgram.value = []
-    dataMyselfDetail.value = []
-    await $fetch(`/api/portfolio/mySelf`, {
-        method: 'POST',
-        body: {
-            Username: Username.value
-        }
-    }).then(async (res: any) => {
-        dataMyself.value = res
-        for (const ms of res) {
-            PinCode.value = ms.PinCode
-        }
-        if (!!PinCode.value) {
-            await getProgram(PinCode.value);
-            await getDetail(PinCode.value);
-        }
-    })
-}
-async function getProgram(PinCode: string) {
-    await $fetch(`/api/portfolio/mySelfPrograms`, {
-        method: 'POST',
-        body: {
-            PinCode: PinCode
-        }
-    }).then((res) => {
-        dataMyselfProgram.value = res
-    })
-}
-async function getDetail(PinCode: string, IdMore: number = 1) {
-    await $fetch(`/api/portfolio/mySelfDetail`, {
-        method: 'POST',
-        body: {
-            ID_Auto: IdMore,
-            Username: PinCode
-        }
-    }).then(async (res) => {
-        dataMyselfDetail.value = res
-    })
-    isLoading.value = false
-}
-const handleCardClick = async (PinCode: string, id: number, items: any) => {
-    await updateTimeLineChart(items);
-
-    await getDetail(PinCode, id).then(() => {
-        // const isMobile = window.innerWidth <= 768; // คำสั่งนี้ เอาไว้เช็คขนาดหน้าจอได้
-        const element = document.getElementById(`scrollTo`);
-        if (element) {
-            element.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    })
-}
-async function updateTimeLineChart(items: any) {
-    data.series[0].data = [100, 100, 100]
-    data.chartOptions.xaxis.categories = [items.Program_Name + ': ' + 'DEV', items.Program_Name + ': ' + 'UAT', items.Program_Name + ': ' + 'PRODUCT']
-    return data;
-}
-function hideElement() {
-    isHidden.value = true;
-}
-function winOpen(path: string) {
-    window.open(path, '_blank');
-}
-function setIntervalText() {
-    let i = 0;
-    const interval = setInterval(() => {
-        displayText.value += intervalMessage[i];
-        i++;
-        if (i >= intervalMessage.length) clearInterval(interval);
-    }, 100); // speed
-}
-function setIntervalTextContain() {
-    let i = 0;
-    const interval = setInterval(() => {
-        displayTextContain.value += intervalMessageContain[i];
-        i++;
-        if (i >= intervalMessageContain.length) clearInterval(interval);
-    }, 25); // speed
-}
 onMounted(() => {
-    setIntervalText();
-    setIntervalTextContain();
+    loadProfile()
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKey)
+})
+onBeforeUnmount(() => {
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('keydown', onKey)
 })
 </script>
 
 <style scoped>
-.img-profile {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-}
-
-.img-program-detail {
+/* ---------- Layout ---------- */
+.wrap {
     width: 100%;
-    max-width: 420px;
-    aspect-ratio: 8 / 5;
-    object-fit: cover;
-    border-radius: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
-.project-card {
-    height: 100%;
+.section {
+    padding: 112px 24px 0;
+}
+
+.section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 32px;
+    margin-bottom: 40px;
+}
+
+.section__head h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.section__head p {
+    color: var(--mute);
+    max-width: 52ch;
+}
+
+/* ---------- Buttons & chips ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s, color .15s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn--lamp {
+    background: var(--lamp);
+    color: var(--ink);
+}
+
+.btn--lamp:hover {
+    background: #ffd46b;
+    color: var(--ink);
+}
+
+.btn--ghost {
+    border-color: var(--line);
+    color: var(--paper);
+    background: transparent;
+}
+
+.btn--ghost:hover {
+    border-color: var(--lamp);
+    color: var(--lamp);
+}
+
+.btn--icon {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border-color: var(--line);
+    color: var(--paper);
+    font-size: 1.2rem;
+}
+
+.btn--icon:hover {
+    color: var(--lamp);
+    border-color: var(--lamp);
+}
+
+.btn--small {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--desk);
+    color: var(--paper);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.chip--lamp {
+    border-color: var(--lamp);
+    color: var(--lamp);
+    background: rgba(255, 200, 69, .08);
+}
+
+/* ---------- Nav ---------- */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background-color .2s, border-color .2s;
+    border-bottom: 1px solid transparent;
+}
+
+.nav--solid {
+    background: rgba(15, 24, 48, .88);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--line);
+}
+
+.nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 68px;
+}
+
+.nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.nav__mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--lamp);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.nav__links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.nav__links a {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: var(--mute);
+    font-size: 0.95rem;
+}
+
+.nav__links a:hover {
+    color: var(--paper);
+    background: var(--desk);
+}
+
+@media (max-width: 760px) {
+    .nav__links { display: none; }
+    .nav__inner > .btn { margin-left: auto; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 56px;
+    align-items: end;
+    padding-top: 96px;
+    padding-bottom: 96px;
+}
+
+.hero__hello {
+    color: var(--lamp);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.hero__name {
+    font-size: clamp(3rem, 8vw, 5.75rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.hero__role {
+    margin-top: 28px;
+    max-width: 54ch;
+    font-size: 1.125rem;
+    color: #c9d1e6;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+}
+
+.hero__side {
     display: flex;
     flex-direction: column;
-    background: #fff;
-    color: #1f2937;
+    gap: 24px;
+}
+
+.hero__photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+}
+
+.now {
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+
+.now__row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.now dt {
+    color: var(--mute);
+    font-size: 0.85rem;
+}
+
+.now dd {
+    margin: 2px 0 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.now dd span {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--mute);
+}
+
+.now dd a {
+    color: var(--lamp);
+}
+
+.reveal {
+    animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 56px;
+        padding-bottom: 64px;
+    }
+    .hero__side { flex-direction: row; align-items: center; }
+    .hero__photo { width: 120px; height: 120px; flex-shrink: 0; }
+    .now { flex: 1; }
+}
+
+@media (max-width: 480px) {
+    .hero__side { flex-direction: column; align-items: flex-start; }
+    .now { width: 100%; }
+}
+
+/* ---------- Deskside ---------- */
+.deskside {
+    position: relative;
+    padding: 104px 0 112px;
+    background:
+        radial-gradient(60% 50% at 50% 0%, rgba(255, 200, 69, .10), transparent 70%),
+        var(--desk);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.deskside__head {
+    max-width: 760px;
+}
+
+.deskside__title {
+    margin-top: 20px;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.deskside__lede {
+    margin-top: 20px;
+    font-size: 1.125rem;
+    color: #c9d1e6;
+    max-width: 62ch;
+}
+
+.deskside__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.shot {
+    margin: 0;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 14px;
-    border-top: 4px solid #2563eb;
+    border: 1px solid var(--line);
+    background: var(--ink);
+}
+
+.shot figcaption {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--mute);
+}
+
+/* The gold outline: borrowed from Deskside's own "follow the gold outline" screenshots */
+.shot--main {
+    margin-top: 56px;
+}
+
+.shot--main img {
+    border: 2px solid var(--lamp);
+    box-shadow: 0 0 0 8px rgba(255, 200, 69, .08), 0 30px 80px -20px rgba(0, 0, 0, .6);
+}
+
+.flow {
+    margin-top: 72px;
+}
+
+.flow__title,
+.built__title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.flow__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    counter-reset: step;
+    border-top: 2px solid var(--line);
+}
+
+.flow__steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 20px 16px 0 0;
+}
+
+.flow__steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--lamp);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.flow__steps strong {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+}
+
+.flow__steps span {
+    display: block;
+    margin-top: 4px;
+    color: var(--mute);
+    font-size: 0.925rem;
+}
+
+@media (max-width: 860px) {
+    .flow__steps {
+        grid-template-columns: 1fr;
+        border-top: 0;
+        border-left: 2px solid var(--line);
+        margin-left: 14px;
+    }
+    .flow__steps li { padding: 0 0 24px 28px; }
+    .flow__steps li::before { top: 2px; left: -15px; }
+    .flow__steps strong { margin-top: 0; }
+}
+
+.built {
+    margin-top: 72px;
+}
+
+.built__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px 40px;
+}
+
+.built__list li {
+    display: flex;
+    gap: 16px;
+}
+
+.built__icon {
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    color: var(--lamp);
+    margin-top: 4px;
+}
+
+.built__list h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.built__list p {
+    margin-top: 4px;
+    color: var(--mute);
+    font-size: 0.95rem;
+}
+
+.gallery {
+    margin-top: 72px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .gallery { grid-template-columns: 1fr; }
+}
+
+.stack {
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.stack__label {
+    color: var(--mute);
+    margin-right: 8px;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.timeline__item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.timeline__item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.timeline__when {
+    color: var(--mute);
+    font-size: 0.95rem;
+    padding-top: 4px;
+}
+
+.timeline__body h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.timeline__body h3::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c);
+}
+
+.timeline__role {
+    color: var(--c);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.timeline__body ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: #c9d1e6;
+    max-width: 70ch;
+}
+
+.timeline__body li + li {
+    margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+    .timeline__item { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* ---------- Projects ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mute);
+    font-family: var(--font-body);
+    font-size: 0.925rem;
+    cursor: pointer;
+}
+
+.filter:hover {
+    color: var(--paper);
+}
+
+.filter--on {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+}
+
+.filter__count {
+    font-size: 0.8rem;
+    opacity: .7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--desk);
+    color: var(--paper);
     overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
-    transition: transform .2s ease, box-shadow .2s ease;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color .15s;
 }
 
-.project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+.card:hover {
+    border-color: var(--c);
 }
 
-.project-card__media {
-    aspect-ratio: 8 / 5;
-    background: #e2e8f0;
+.card:hover .card__more {
+    color: var(--paper);
 }
 
-.project-card__media img {
+.card__media {
+    aspect-ratio: 8 / 4;
+    background: var(--desk-2);
+    border-bottom: 3px solid var(--c);
+}
+
+.card__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.project-card__body {
+.card__body {
     flex: 1;
-    padding: 16px 16px 0;
+    padding: 18px 20px 0;
 }
 
-.project-card__title {
+.card__company {
+    font-size: 0.825rem;
+    color: var(--c);
+    font-weight: 500;
+}
+
+.card__title {
+    margin-top: 2px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.card__desc {
+    margin-top: 8px;
+    color: var(--mute);
+    font-size: 0.925rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
+}
+
+.card__more {
+    padding: 16px 20px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--lamp);
+}
+
+.card--skeleton {
+    min-height: 360px;
+    cursor: default;
+}
+
+.card--skeleton,
+.line-skeleton {
+    background: linear-gradient(90deg, var(--desk) 0%, var(--desk-2) 50%, var(--desk) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.line-skeleton {
+    list-style: none;
+    height: 22px;
+    border-radius: 6px;
+}
+
+@keyframes shimmer {
+    to { background-position: -200% 0; }
+}
+
+.state {
+    padding: 40px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    text-align: center;
+    color: var(--mute);
+}
+
+.state .btn {
+    margin-top: 16px;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+    margin: 0;
+}
+
+.skills__row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+}
+
+.skills__row:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.skills dt {
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1.05rem;
+}
+
+.skills dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 640px) {
+    .skills__row { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+    margin-top: 112px;
+    padding: 88px 0;
+    background: var(--lamp);
+    color: var(--ink);
+}
+
+.contact__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.contact__title {
+    color: var(--ink);
+    font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.15;
 }
 
-.project-card__desc {
-    margin-top: 6px;
-    font-size: .875rem;
-    color: #475569;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+.contact__text {
+    margin-top: 16px;
+    max-width: 40ch;
+    font-size: 1.075rem;
 }
 
-.project-card__footer {
-    padding: 16px;
+.contact__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
 }
 
-.edit-card {
-    /* background-color: #f0f2f5; */
-    height: 300px;
-    max-height: 300px;
-    overflow: hidden;
-}
-
-.edit-card-content {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    /* จำนวนบรรทัดที่ต้องการ */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.edit-card-horizontal {
-    /* background-color: #f0f2f5; */
-    /* height: 500px; */
-    /* max-height: 500px; */
-    overflow: hidden;
-}
-
-.edit-card-content-head {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.edit-card-content-horizontal {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    text-indent: 25px;
-    /* จำนวนบรรทัดที่ต้องการ */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.img-headbar {
-    width: 5rem;
-    height: 5rem;
-    border-radius: 50%;
-}
-
-.img-headbars {
-    width: 15rem;
-    height: 15rem;
-    border-radius: 50%;
-}
-
-.fadein-to-header {
-    animation: fadeIn 0.7s ease-in-out;
-}
-
-.fadeout-to-header {
-    width: 15rem;
-    height: 15rem;
-    animation: fadeOut 0.5s ease-in-out;
-}
-
-@keyframes transtoheader {
-    0% {
-        transform: translateY(70%);
-        width: 16%;
-        height: 30%;
-        left: 11%;
-    }
-
-    100% {
-        transform: translateY(-0%);
-        width: 5.5%;
-        height: 12%;
-    }
-}
-
-.img {
+.contact__list li {
     display: flex;
-    justify-content: center;
     align-items: center;
-    height: 200px;
-    /* ปรับขนาดตามต้องการ */
-    position: relative;
-    overflow: hidden;
-    margin-top: 15px;
+    gap: 14px;
+    font-size: 1.05rem;
 }
 
-.img-program-detail-main {
+.contact__list li > :first-child {
+    font-size: 1.2rem;
+}
+
+.contact__list a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.contact__list a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.contact__list .line-skeleton {
+    background: rgba(15, 24, 48, .12);
+    animation: none;
+}
+
+.contact :focus-visible {
+    outline-color: var(--ink);
+}
+
+.sep {
+    margin: 0 8px;
+    opacity: .5;
+}
+
+@media (max-width: 760px) {
+    .contact__inner { grid-template-columns: 1fr; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    /* ปรับขนาดตามต้องการ */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 32px;
+    padding-bottom: 96px;
+    color: var(--mute);
+    font-size: 0.875rem;
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(8, 12, 26, .72);
+    backdrop-filter: blur(4px);
+    animation: fade .2s ease both;
+}
+
+.dialog__panel {
     position: relative;
-    overflow: hidden;
-}
-
-.img-profile {
-    /* ขนาดตอนปกติ */
-    transition: all 0.5s ease;
-}
-
-.fade-in-image .img-profile {
-    transform: scale(1);
-    opacity: 1;
-}
-
-.fade-out-image .img-profile {
-    transform: scale(0.5);
-    opacity: 0.5;
-}
-
-.fade-out-image,
-.fade-in-image {
     width: 100%;
-    height: 100%;
+    max-width: 680px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 36px;
+    border-radius: 16px;
+    background: var(--desk);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--c);
+    color: var(--paper);
+    animation: pop .25s cubic-bezier(.2, .7, .2, 1) both;
 }
 
-.resume-pdf {
-    width: 200px;
-    height: 200px;
+.dialog__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mute);
+    cursor: pointer;
 }
 
-.fade-in-active-profile {
-    animation: fadeIn 1.5s ease-in-out;
+.dialog__close:hover {
+    color: var(--paper);
 }
 
-:deep(.ant-card-head) {
-    /* background: linear-gradient(to right, rgb(63, 63, 63), rgb(75, 134, 75)) !important; */
-    /* color: white !important; */
+.dialog__title {
+    margin-top: 4px;
+    padding-right: 40px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.detail-more-fadein {
-    animation: fadeIn 0.7s ease-in-out;
-    opacity: 1;
+.dialog__desc {
+    margin-top: 16px;
+    white-space: pre-line;
+    color: #c9d1e6;
 }
 
-.detail-more-fadeout {
-    animation: fadeOut 0.7s ease-in-out;
-    opacity: 0;
+.dialog__sub {
+    margin-top: 28px;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+.dialog__details {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
 }
 
-@keyframes fadeOut {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
+.dialog__details li {
+    padding-left: 14px;
+    border-left: 2px solid var(--c);
 }
 
-
-.typing-text {
-    overflow: hidden;
-    white-space: nowrap;
-    border-right: 2px solid black;
-    /* ตัวเคอร์เซอร์ */
-    animation: typing 3s steps(30), blink 0.75s step-end infinite;
+.dialog__details strong {
+    display: block;
+    font-weight: 600;
 }
 
-@keyframes typing {
-    from {
-        width: 0
-    }
-
-    to {
-        width: 100%
-    }
+.dialog__details span {
+    color: var(--mute);
+    font-size: 0.925rem;
 }
 
-@keyframes blink {
-    50% {
-        border-color: transparent
-    }
+.dialog__empty {
+    color: var(--mute);
+    margin-bottom: 28px;
 }
 
-.fade-in-myself {
-    animation: fadeInTopDown 1s ease-in-out;
-    opacity: 1;
+@media (max-width: 560px) {
+    .dialog { padding: 12px; }
+    .dialog__panel { padding: 28px 20px; }
 }
 
-.fade-in-myprogram {
-    animation: fadeInLeft 2s ease-in-out;
-    opacity: 1;
+@keyframes fade {
+    from { opacity: 0; }
 }
 
-@keyframes fadeInTopDown {
-    from {
-        opacity: 0;
-        transform: translateY(-50px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.fade-in-connect {
-    animation: fadeConnect 1s ease-in-out;
-    opacity: 1;
-}
-
-@keyframes fadeConnect {
-    0% {
-        opacity: 1;
-        transform: translateX(340%);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateX(0%);
-    }
-
-}
-
-a-button:hover {
-    transform: scale(1.03);
-    box-shadow: 0 6px 20px rgba(0, 201, 255, 0.6);
-}
-
-.btn-ai {
-    width: 100%;
-    background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
-    color: #000;
-    font-weight: bold;
-    box-shadow: 0 4px 15px rgba(0, 201, 255, 0.4);
-    border: none;
-    transition: all 0.3s ease;
+@keyframes pop {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
 }
 </style>
