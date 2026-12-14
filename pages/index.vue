@@ -196,6 +196,22 @@
                         alt="หน้าจอ Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่ง" />
                     <p class="dialog__desc">{{ active.Program_Description }}</p>
 
+                    <template v-if="active.workflow">
+                        <h4 class="dialog__sub">งานหนึ่งชิ้นทำงานอย่างไร</h4>
+                        <ol class="wf">
+                            <li v-for="step in active.workflow" :key="step.name">
+                                <strong>{{ step.name }}</strong>
+                                <span>{{ step.text }}</span>
+                            </li>
+                        </ol>
+                        <figure class="wf__shot">
+                            <img src="/images/deskside/web-to-team.th.webp" width="2400" height="2096" loading="lazy"
+                                alt="งานหนึ่งชิ้นจากแถวในหน้า task tracker ผ่าน Chrome extension ไปเป็นการ์ดบนบอร์ด จนถึงโต๊ะของ agent" />
+                            <figcaption>หน้าจอจริงของงานหนึ่งชิ้น ตั้งแต่แถวในหน้า task tracker ผ่าน Chrome extension
+                                และบอร์ดงาน จนถึงโต๊ะของ agent</figcaption>
+                        </figure>
+                    </template>
+
                     <h4 class="dialog__sub">เทคโนโลยีและหน้าที่ในระบบ</h4>
                     <ul v-if="detailLoading" class="dialog__details">
                         <li v-for="n in 3" :key="n" class="line-skeleton" aria-hidden="true"></li>
@@ -317,6 +333,13 @@ const desksideProject = {
         + '- Chrome extension ดึงงานจาก task tracker เข้าบอร์ดอัตโนมัติ และส่งสรุปกลับไปที่หน้างาน\n'
         + '- ใช้มือถือเป็นรีโมต รองรับ 9 ภาษา และมี installer สำหรับ Windows',
     links: { repo: DESKSIDE_REPO, download: `${DESKSIDE_REPO}/releases/latest` },
+    workflow: [
+        { name: 'รับงาน', text: 'Chrome extension ดึงงานจาก task tracker เข้ากล่องงานทุกเช้า หรือคลิกที่เพื่อนร่วมทีมแล้วพิมพ์สั่งเอง' },
+        { name: 'วางแผน', text: 'AI เสนอว่าใครทำ งานใหญ่แค่ไหน ทำอะไรก่อน tech lead แตกงานใหญ่ และเราย้ายการ์ดบนบอร์ดเองได้' },
+        { name: 'ลงมือ', text: 'agent เขียนแผนให้เราอนุมัติก่อนแตะไฟล์ และยกมือขออนุญาตก่อนรันคำสั่งใหม่ พร้อมแจ้งเตือนไปที่มือถือ' },
+        { name: 'ตรวจ', text: 'รันเทสต์หลังทุกการแก้ไข QA ตรวจก่อนถึงมือเรา แล้วเราอ่าน diff เพื่ออนุมัติ ส่งกลับ หรือ undo ทั้งงาน' },
+        { name: 'ปิดงาน', text: 'วางสรุปงานกลับในช่องคอมเมนต์ของหน้างานให้เรากดส่ง และกรอก log work ให้อัตโนมัติ' },
+    ],
     details: [
         { User_Detail: 'Node.js', User_Description: 'server ที่รันและคุม Claude Code agents หลายตัวพร้อมกันในโฟลเดอร์โปรเจกต์จริง' },
         { User_Detail: 'three.js', User_Description: 'ออฟฟิศ 2.5D และ 3D ที่ agent แต่ละตัวเป็นตัวละครนั่งโต๊ะ เดินด้วย WASD กด E เพื่อสั่งงาน' },
@@ -1136,6 +1159,71 @@ onBeforeUnmount(() => {
     margin-top: 16px;
     border-radius: 12px;
     border: 1px solid var(--line);
+}
+
+.wf {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 14px;
+    counter-reset: wf;
+    border-left: 2px solid var(--line);
+    margin-left: 13px;
+}
+
+.wf li {
+    counter-increment: wf;
+    position: relative;
+    padding: 0 0 18px 24px;
+}
+
+.wf li:last-child {
+    padding-bottom: 0;
+}
+
+.wf li::before {
+    content: counter(wf);
+    position: absolute;
+    top: 0;
+    left: -29px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--lamp);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.wf strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.wf span {
+    color: var(--mute);
+    font-size: 0.925rem;
+}
+
+.wf__shot {
+    margin: 24px 0 0;
+}
+
+.wf__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+}
+
+.wf__shot figcaption {
+    margin-top: 8px;
+    color: var(--mute);
+    font-size: 0.85rem;
 }
 
 .dialog__actions {
