@@ -11,7 +11,6 @@
                     <a href="#experience">ประสบการณ์</a>
                     <a href="#projects">ผลงาน</a>
                     <a href="#skills">ทักษะ</a>
-                    <a href="#deskside">Side project</a>
                     <a href="#contact">ติดต่อ</a>
                 </nav>
                 <a :href="RESUME_TH" target="_blank" rel="noopener" class="btn btn--small btn--ghost">Resume</a>
@@ -132,46 +131,6 @@
                 </dl>
             </section>
 
-            <!-- Side project: Deskside Office -->
-            <section id="deskside" class="section wrap">
-                <div class="section__head">
-                    <h2>Side project</h2>
-                    <p>โปรเจกต์ส่วนตัวที่ผมพัฒนาเองนอกเวลางาน เปิดเป็น open source</p>
-                </div>
-                <article class="side">
-                    <div>
-                        <h3 class="side__title">Deskside Office</h3>
-                        <p class="side__lede">
-                            แอปที่ให้ Claude Code agents ทำงานเป็นทีมในออฟฟิศจำลองแบบ isometric
-                            สั่งงาน ดู diff และอนุมัติคำสั่งก่อนรันได้จากหน้าจอเดียว
-                        </p>
-                        <ul class="side__points">
-                            <li>ระบบขออนุญาตก่อนรันคำสั่งผ่าน MCP และ undo งานทั้งชิ้นได้ในคลิกเดียว</li>
-                            <li>Chrome extension ดึงงานจาก task tracker เข้าบอร์ดให้อัตโนมัติ</li>
-                            <li>ใช้มือถือเป็นรีโมตได้ รองรับ 9 ภาษา และมี installer สำหรับ Windows</li>
-                        </ul>
-                        <div class="chips">
-                            <span v-for="t in desksideStack" :key="t" class="chip">{{ t }}</span>
-                        </div>
-                        <div class="side__actions">
-                            <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="btn btn--small btn--lamp">
-                                <GithubOutlined /> ดูโค้ดบน GitHub
-                            </a>
-                            <a :href="`${DESKSIDE_REPO}/releases/latest`" target="_blank" rel="noopener"
-                                class="btn btn--small btn--ghost">
-                                <WindowsOutlined /> ดาวน์โหลด
-                            </a>
-                        </div>
-                    </div>
-                    <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="side__shot"
-                        aria-label="เปิด Deskside Office บน GitHub">
-                        <img src="/images/deskside/office.th.jpg" width="1440" height="860" loading="lazy"
-                            alt="หน้าจอ Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่ง" />
-                    </a>
-                </article>
-            </section>
-
-
             <!-- Contact -->
             <section id="contact" class="contact">
                 <div class="wrap contact__inner">
@@ -233,6 +192,8 @@
                     </button>
                     <span class="card__company">{{ companyOf(active.type).name }}</span>
                     <h3 class="dialog__title">{{ active.Program_Name }}</h3>
+                    <img v-if="active.links" :src="active.Program_Image" class="dialog__shot"
+                        alt="หน้าจอ Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่ง" />
                     <p class="dialog__desc">{{ active.Program_Description }}</p>
 
                     <h4 class="dialog__sub">เทคโนโลยีและหน้าที่ในระบบ</h4>
@@ -247,6 +208,14 @@
                     </ul>
                     <p v-else class="dialog__empty">ยังไม่มีรายละเอียดเพิ่มเติมของระบบนี้</p>
 
+                    <div v-if="active.links" class="dialog__actions">
+                        <a :href="active.links.repo" target="_blank" rel="noopener" class="btn btn--lamp">
+                            <GithubOutlined /> ดูโค้ดบน GitHub
+                        </a>
+                        <a :href="active.links.download" target="_blank" rel="noopener" class="btn btn--ghost">
+                            <WindowsOutlined /> ดาวน์โหลดสำหรับ Windows
+                        </a>
+                    </div>
                     <button v-if="demoOf(active.ID_Auto) !== null" class="btn btn--lamp"
                         @click="demoId = demoOf(active.ID_Auto)">
                         เปิดตัวอย่างการทำงาน
@@ -301,6 +270,7 @@ const companies: Record<string, { name: string; color: string }> = {
     '3': { name: 'SCGJWD', color: '#ff6b6b' },
     '2': { name: 'PTT Digital', color: '#38bdf8' },
     '1': { name: 'JMT Network Services', color: '#6ea2ff' },
+    side: { name: 'Side project', color: '#ffc845' },
 }
 const companyOf = (type: string | number) => companies[String(type)] ?? { name: '', color: '#9aa6c4' }
 
@@ -309,6 +279,7 @@ const filters = [
     { key: '3', name: 'SCGJWD' },
     { key: '2', name: 'PTT Digital' },
     { key: '1', name: 'JMT' },
+    { key: 'side', name: 'Side project' },
 ]
 
 const jobs = [
@@ -334,7 +305,27 @@ const jobs = [
     },
 ]
 
-const desksideStack = ['Node.js', 'three.js', 'Claude Code', 'MCP', 'Chrome Extension', 'PWA']
+// Deskside Office sits in the projects grid next to the work systems (it is not in the database)
+const desksideProject = {
+    ID_Auto: 0,
+    type: 'side',
+    Program_Name: 'Deskside Office',
+    Program_Image: '/images/deskside/office.th.jpg',
+    Program_Description: 'แอปที่ให้ Claude Code agents ทำงานเป็นทีมในออฟฟิศจำลองแบบ isometric ออกแบบและพัฒนาเองทั้งหมด เปิดเป็น open source (MIT)\n'
+        + '- สั่งงาน ดู diff และอนุมัติคำสั่งก่อนรันได้จากหน้าจอเดียว\n'
+        + '- tech lead แตกงานใหญ่ QA ตรวจงานก่อนถึงมือเรา และ undo งานทั้งชิ้นได้ในคลิกเดียว\n'
+        + '- Chrome extension ดึงงานจาก task tracker เข้าบอร์ดอัตโนมัติ และส่งสรุปกลับไปที่หน้างาน\n'
+        + '- ใช้มือถือเป็นรีโมต รองรับ 9 ภาษา และมี installer สำหรับ Windows',
+    links: { repo: DESKSIDE_REPO, download: `${DESKSIDE_REPO}/releases/latest` },
+    details: [
+        { User_Detail: 'Node.js', User_Description: 'server ที่รันและคุม Claude Code agents หลายตัวพร้อมกันในโฟลเดอร์โปรเจกต์จริง' },
+        { User_Detail: 'three.js', User_Description: 'ออฟฟิศ 2.5D และ 3D ที่ agent แต่ละตัวเป็นตัวละครนั่งโต๊ะ เดินด้วย WASD กด E เพื่อสั่งงาน' },
+        { User_Detail: 'MCP', User_Description: 'ระบบขออนุญาตก่อนรันคำสั่งใหม่ อนุมัติได้ทั้งบนจอและบนมือถือ' },
+        { User_Detail: 'Claude Code', User_Description: 'แบ่งบทบาท tech lead, QA และเลือกโมเดลตามงานเพื่อคุมค่าใช้จ่าย' },
+        { User_Detail: 'Chrome Extension', User_Description: 'สอน AI อ่านหน้า task tracker ครั้งเดียว แล้วดึงงานเข้าบอร์ดทุกเช้า' },
+        { User_Detail: 'PWA', User_Description: 'ใช้มือถือเป็นรีโมตผ่าน QR code บน Wi-Fi หรือ Tailscale' },
+    ].map((d, i) => ({ ...d, row_num: i + 1 })),
+}
 
 const skills = [
     { group: 'Frontend', items: ['Vue.js', 'Nuxt', 'Pinia', 'TypeScript', 'Vuetify 2 และ 3', 'Ant Design', 'Nuxt UI', 'Tailwind CSS'] },
@@ -362,12 +353,17 @@ const loadError = ref(false)
 const pinCode = ref('')
 const filter = ref('all')
 
-const visiblePrograms = computed(() => {
-    const list = [...programs.value].sort((a, b) => Number(b.type) - Number(a.type) || b.ID_Auto - a.ID_Auto)
-    return filter.value === 'all' ? list : list.filter(p => String(p.type) === filter.value)
+// Newest first: current job, Deskside, then earlier jobs
+const TYPE_ORDER = ['3', 'side', '2', '1']
+const allPrograms = computed(() => {
+    const list = programs.value.length ? [...programs.value, desksideProject] : []
+    return list.sort((a, b) =>
+        TYPE_ORDER.indexOf(String(a.type)) - TYPE_ORDER.indexOf(String(b.type)) || b.ID_Auto - a.ID_Auto)
 })
+const visiblePrograms = computed(() =>
+    filter.value === 'all' ? allPrograms.value : allPrograms.value.filter(p => String(p.type) === filter.value))
 const countOf = (key: string) =>
-    key === 'all' ? programs.value.length : programs.value.filter(p => String(p.type) === key).length
+    key === 'all' ? allPrograms.value.length : allPrograms.value.filter(p => String(p.type) === key).length
 
 async function loadProfile() {
     loading.value = true
@@ -403,6 +399,11 @@ async function openProject(p: any) {
     document.body.style.overflow = 'hidden'
     await nextTick()
     closeBtn.value?.focus()
+    if (p.details) {
+        details.value = p.details
+        detailLoading.value = false
+        return
+    }
     try {
         details.value = await $fetch('/api/portfolio/mySelfDetail', {
             method: 'POST',
@@ -736,59 +737,6 @@ onBeforeUnmount(() => {
 @media (max-width: 480px) {
     .hero__side { flex-direction: column; align-items: flex-start; }
     .now { width: 100%; }
-}
-
-/* ---------- Side project (Deskside) ---------- */
-.side {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 40px;
-    align-items: center;
-    padding: 32px;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background: var(--desk);
-}
-
-.side__title {
-    font-size: 1.6rem;
-    font-weight: 700;
-}
-
-.side__lede {
-    margin-top: 10px;
-    color: #c9d1e6;
-}
-
-.side__points {
-    margin: 16px 0 20px;
-    padding-left: 20px;
-    color: var(--mute);
-    font-size: 0.95rem;
-}
-
-.side__points li + li {
-    margin-top: 4px;
-}
-
-.side__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.side__shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    border: 2px solid var(--lamp);
-}
-
-@media (max-width: 860px) {
-    .side { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
-    .side__shot { order: -1; }
 }
 
 /* ---------- Timeline ---------- */
@@ -1179,6 +1127,21 @@ onBeforeUnmount(() => {
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.3;
+}
+
+.dialog__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+}
+
+.dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .dialog__desc {
