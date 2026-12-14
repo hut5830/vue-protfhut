@@ -25,7 +25,7 @@
                     <p class="hero__hello reveal" style="--d: 0ms">สวัสดีครับ ผมชื่อฮัท</p>
                     <h1 class="hero__name reveal" style="--d: 80ms">Tatchakorn<br />Chomyong</h1>
                     <p class="hero__role reveal" style="--d: 160ms">
-                        Full-stack Developer ทำทั้ง API, เว็บ และฐานข้อมูล ตั้งแต่ออกแบบจนขึ้น production
+                        Software Developer ทำงานแบบ full-stack ทั้ง API, เว็บ และฐานข้อมูล ตั้งแต่ออกแบบจนขึ้น production
                         ประสบการณ์ {{ experience }} ใน logistics, กฎหมาย, อสังหาฯ และประกันภัย
                     </p>
                     <div class="hero__actions reveal" style="--d: 240ms">
@@ -317,10 +317,10 @@ import JJSaleAsset from '~/components/ExamJobs/JJSaleAsset.vue'
 import WInsurance from '~/components/ExamJobs/WInsurance.vue'
 
 useHead({
-    title: 'Tatchakorn Chomyong | Full-stack Developer',
+    title: 'Tatchakorn Chomyong | Software Developer',
     htmlAttrs: { lang: 'th' },
     meta: [
-        { name: 'description', content: 'Portfolio ของ Tatchakorn Chomyong นักพัฒนา Full-stack และผู้สร้าง Deskside Office' },
+        { name: 'description', content: 'Portfolio ของ Tatchakorn Chomyong Software Developer (full-stack) และผู้สร้าง Deskside Office' },
     ],
 })
 
