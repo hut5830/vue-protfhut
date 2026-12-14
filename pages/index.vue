@@ -299,6 +299,8 @@ useHead({
     title: 'Tatchakorn Chomyong | Software Developer',
     htmlAttrs: { lang: 'th' },
     meta: [
+        { name: 'color-scheme', content: 'dark' },
+        { name: 'theme-color', content: '#0f1830' },
         { name: 'description', content: 'Portfolio ของ Tatchakorn Chomyong Software Developer (full-stack) และผู้สร้าง Deskside Office' },
     ],
 })
