@@ -253,7 +253,7 @@
 
         <footer class="footer wrap">
             <p>© {{ new Date().getFullYear() }} Tatchakorn Chomyong</p>
-            <p>สร้างด้วย Nuxt, Vue และ Tailwind CSS ฐานข้อมูล TiDB deploy บน Vercel</p>
+            <p>หน้า portfolio นี้ออกแบบด้วย AI (Claude Code) สร้างด้วย Nuxt, Vue และ Tailwind CSS ฐานข้อมูล TiDB deploy บน Vercel</p>
         </footer>
 
         <!-- Project detail dialog -->
