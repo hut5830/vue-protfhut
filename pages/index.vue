@@ -100,16 +100,40 @@
                     </template>
                     <template v-else>
                     <button v-for="p in visiblePrograms" :key="p.ID_Auto" class="card"
+                        :class="{ 'card--feature': p.type === 'side' }"
                         :style="{ '--c': companyOf(p.type).color }" @click="openProject(p)">
-                        <div class="card__media">
-                            <img :src="p.Program_Image" alt="" loading="lazy" @error="onImgError" />
-                        </div>
-                        <div class="card__body">
-                            <span class="card__company">{{ companyOf(p.type).name }}</span>
-                            <h3 class="card__title">{{ p.Program_Name }}</h3>
-                            <p class="card__desc">{{ p.Program_Description }}</p>
-                        </div>
-                        <span class="card__more">ดูรายละเอียด</span>
+                        <template v-if="p.type === 'side'">
+                            <div class="feature__media">
+                                <img :src="p.Program_Image" alt="" width="1440" height="860" />
+                            </div>
+                            <div class="feature__body">
+                                <div class="feature__status">
+                                    <span class="status"><span class="status__dot"></span>กำลังพัฒนา</span>
+                                    <span v-if="desksideMeta.version" class="feature__meta">
+                                        {{ desksideMeta.version }}<template v-if="desksideMeta.updated">,
+                                            อัปเดตล่าสุด{{ desksideMeta.updated }}</template>
+                                    </span>
+                                </div>
+                                <span class="card__company">{{ companyOf(p.type).name }}, open source</span>
+                                <h3 class="feature__title">{{ p.Program_Name }}</h3>
+                                <p class="feature__desc">{{ p.tagline }}</p>
+                                <div class="chips">
+                                    <span v-for="d in p.details" :key="d.User_Detail" class="chip">{{ d.User_Detail }}</span>
+                                </div>
+                                <span class="card__more">ดูรายละเอียดและ workflow</span>
+                            </div>
+                        </template>
+                        <template v-else>
+                            <div class="card__media">
+                                <img :src="p.Program_Image" alt="" loading="lazy" @error="onImgError" />
+                            </div>
+                            <div class="card__body">
+                                <span class="card__company">{{ companyOf(p.type).name }}</span>
+                                <h3 class="card__title">{{ p.Program_Name }}</h3>
+                                <p class="card__desc">{{ p.Program_Description }}</p>
+                            </div>
+                            <span class="card__more">ดูรายละเอียด</span>
+                        </template>
                     </button>
                     </template>
                 </div>
@@ -190,7 +214,11 @@
                     <button ref="closeBtn" class="dialog__close" aria-label="ปิด" @click="closeProject">
                         <CloseOutlined />
                     </button>
-                    <span class="card__company">{{ companyOf(active.type).name }}</span>
+                    <div class="dialog__label">
+                        <span class="card__company">{{ companyOf(active.type).name }}</span>
+                        <span v-if="active.type === 'side'" class="status"><span class="status__dot"></span>กำลังพัฒนา
+                            <template v-if="desksideMeta.version">{{ desksideMeta.version }}</template></span>
+                    </div>
                     <h3 class="dialog__title">{{ active.Program_Name }}</h3>
                     <img v-if="active.links" :src="active.Program_Image" class="dialog__shot"
                         alt="หน้าจอ Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่ง" />
@@ -327,6 +355,7 @@ const desksideProject = {
     type: 'side',
     Program_Name: 'Deskside Office',
     Program_Image: '/images/deskside/office.th.jpg',
+    tagline: 'แอปที่ให้ Claude Code agents ทำงานเป็นทีมในออฟฟิศจำลองแบบ isometric สั่งงาน ดู diff และอนุมัติคำสั่งก่อนรันได้จากหน้าจอเดียว ออกแบบและพัฒนาเองทั้งหมด',
     Program_Description: 'แอปที่ให้ Claude Code agents ทำงานเป็นทีมในออฟฟิศจำลองแบบ isometric ออกแบบและพัฒนาเองทั้งหมด เปิดเป็น open source (MIT)\n'
         + '- สั่งงาน ดู diff และอนุมัติคำสั่งก่อนรันได้จากหน้าจอเดียว\n'
         + '- tech lead แตกงานใหญ่ QA ตรวจงานก่อนถึงมือเรา และ undo งานทั้งชิ้นได้ในคลิกเดียว\n'
@@ -376,8 +405,8 @@ const loadError = ref(false)
 const pinCode = ref('')
 const filter = ref('all')
 
-// Newest first: current job, Deskside, then earlier jobs
-const TYPE_ORDER = ['3', 'side', '2', '1']
+// Deskside always first, then work systems from the current job back
+const TYPE_ORDER = ['side', '3', '2', '1']
 const allPrograms = computed(() => {
     const list = programs.value.length ? [...programs.value, desksideProject] : []
     return list.sort((a, b) =>
@@ -455,7 +484,27 @@ const scrolled = ref(false)
 const onScroll = () => { scrolled.value = window.scrollY > 24 }
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && active.value && demoId.value === null) closeProject() }
 
+// Latest release and last push of the Deskside repo, to show it is under active development
+const desksideMeta = ref<{ version: string; updated: string }>({ version: '', updated: '' })
+function daysAgo(iso: string) {
+    const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)
+    if (days <= 0) return ' วันนี้'
+    if (days === 1) return ' เมื่อวาน'
+    if (days < 30) return ` ${days} วันที่แล้ว`
+    return ` ${new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}`
+}
+async function loadDesksideMeta() {
+    const api = 'https://api.github.com/repos/hut5830/deskside-office'
+    try {
+        const [release, repo]: any[] = await Promise.all([$fetch(`${api}/releases/latest`), $fetch(api)])
+        desksideMeta.value = { version: release?.tag_name ?? '', updated: repo?.pushed_at ? daysAgo(repo.pushed_at) : '' }
+    } catch {
+        // GitHub unavailable or rate limited: the card still shows "กำลังพัฒนา"
+    }
+}
+
 onMounted(() => {
+    loadDesksideMeta()
     loadProfile()
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -889,6 +938,119 @@ onBeforeUnmount(() => {
 
 .card:hover .card__more {
     color: var(--paper);
+}
+
+/* Deskside: the one featured card */
+.card--feature {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    border-color: rgba(255, 200, 69, .45);
+    background:
+        radial-gradient(90% 90% at 0% 0%, rgba(255, 200, 69, .16), transparent 60%),
+        linear-gradient(160deg, var(--desk-2), #131d37);
+    box-shadow: 0 24px 60px -30px rgba(255, 200, 69, .45);
+}
+
+.card--feature:hover {
+    border-color: var(--lamp);
+}
+
+.feature__media {
+    display: flex;
+    align-items: center;
+    padding: 22px 0 22px 22px;
+}
+
+.feature__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid var(--lamp);
+    box-shadow: 0 0 0 6px rgba(255, 200, 69, .08), 0 18px 40px -16px rgba(0, 0, 0, .7);
+}
+
+.feature__body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 24px 22px;
+}
+
+.feature__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 14px;
+}
+
+.feature__meta {
+    font-size: 0.8rem;
+    color: var(--mute);
+}
+
+.feature__title {
+    margin-top: 2px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.feature__desc {
+    margin: 8px 0 14px;
+    color: #c9d1e6;
+    font-size: 0.95rem;
+}
+
+.card--feature .chip {
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    background: rgba(15, 24, 48, .6);
+}
+
+.card--feature .card__more {
+    margin-top: auto;
+    padding: 18px 0 0;
+}
+
+@media (max-width: 680px) {
+    .card--feature { grid-column: auto; grid-template-columns: 1fr; }
+    .feature__media { padding: 16px 16px 0; }
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(62, 207, 142, .12);
+    border: 1px solid rgba(62, 207, 142, .35);
+    color: #3ecf8e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.status__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(62, 207, 142, .6); }
+    100% { box-shadow: 0 0 0 7px rgba(62, 207, 142, 0); }
+}
+
+.dialog__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
 }
 
 .card__media {
