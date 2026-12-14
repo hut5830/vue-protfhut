@@ -109,9 +109,8 @@
                             <div class="feature__body">
                                 <div class="feature__status">
                                     <span class="status"><span class="status__dot"></span>กำลังพัฒนา</span>
-                                    <span v-if="desksideMeta.version" class="feature__meta">
-                                        {{ desksideMeta.version }}<template v-if="desksideMeta.updated">,
-                                            อัปเดตล่าสุด{{ desksideMeta.updated }}</template>
+                                    <span v-if="desksideMeta.updated" class="feature__meta">
+                                        อัปเดตล่าสุด{{ desksideMeta.updated }}
                                     </span>
                                 </div>
                                 <span class="card__company">{{ companyOf(p.type).name }}, open source</span>
@@ -216,8 +215,7 @@
                     </button>
                     <div class="dialog__label">
                         <span class="card__company">{{ companyOf(active.type).name }}</span>
-                        <span v-if="active.type === 'side'" class="status"><span class="status__dot"></span>กำลังพัฒนา
-                            <template v-if="desksideMeta.version">{{ desksideMeta.version }}</template></span>
+                        <span v-if="active.type === 'side'" class="status"><span class="status__dot"></span>กำลังพัฒนา</span>
                     </div>
                     <h3 class="dialog__title">{{ active.Program_Name }}</h3>
                     <img v-if="active.links" :src="active.Program_Image" class="dialog__shot"
@@ -486,8 +484,8 @@ const scrolled = ref(false)
 const onScroll = () => { scrolled.value = window.scrollY > 24 }
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && active.value && demoId.value === null) closeProject() }
 
-// Latest release and last push of the Deskside repo, to show it is under active development
-const desksideMeta = ref<{ version: string; updated: string }>({ version: '', updated: '' })
+// Last push to the Deskside repo, to show it is under active development
+const desksideMeta = ref<{ updated: string }>({ updated: '' })
 function daysAgo(iso: string) {
     const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)
     if (days <= 0) return ' วันนี้'
@@ -498,8 +496,8 @@ function daysAgo(iso: string) {
 async function loadDesksideMeta() {
     const api = 'https://api.github.com/repos/hut5830/deskside-office'
     try {
-        const [release, repo]: any[] = await Promise.all([$fetch(`${api}/releases/latest`), $fetch(api)])
-        desksideMeta.value = { version: release?.tag_name ?? '', updated: repo?.pushed_at ? daysAgo(repo.pushed_at) : '' }
+        const repo: any = await $fetch(api)
+        desksideMeta.value = { updated: repo?.pushed_at ? daysAgo(repo.pushed_at) : '' }
     } catch {
         // GitHub unavailable or rate limited: the card still shows "กำลังพัฒนา"
     }
