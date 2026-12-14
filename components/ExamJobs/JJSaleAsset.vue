@@ -17,8 +17,8 @@
 
                         <a-col style="justify-items: center;" :xs="24" :sm="24" :md="typeSubmit ? 12 : 24"
                             :lg="typeSubmit ? 12 : 24">
-                            <img src="https://static.vecteezy.com/system/resources/previews/049/514/749/non_2x/beautiful-suburban-family-house-front-view-transparent-png.png"
-                                alt="ภาพทรัพย์" class="w-80" style="height: auto; margin-bottom: 16px;" />
+                            <img src="/images/projects/properties.svg"
+                                alt="ภาพทรัพย์" class="w-80 rounded-xl" style="height: auto; margin-bottom: 16px;" />
                             <a-row class="justify-start">
                                 <a-col>
                                     <p><strong>รายละเอียดเพิ่มเติม:</strong> {{ name }}</p>

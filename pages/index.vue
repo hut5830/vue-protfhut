@@ -8,10 +8,10 @@
                     <span class="nav__name">Tatchakorn C.</span>
                 </a>
                 <nav class="nav__links" aria-label="เมนูหลัก">
-                    <a href="#deskside">Deskside</a>
                     <a href="#experience">ประสบการณ์</a>
                     <a href="#projects">ผลงาน</a>
                     <a href="#skills">ทักษะ</a>
+                    <a href="#deskside">Side project</a>
                     <a href="#contact">ติดต่อ</a>
                 </nav>
                 <a :href="RESUME_TH" target="_blank" rel="noopener" class="btn btn--small btn--ghost">Resume</a>
@@ -47,83 +47,10 @@
                             <dd>SCGJWD <span>Software Developer</span></dd>
                         </div>
                         <div class="now__row">
-                            <dt>Side project</dt>
-                            <dd><a href="#deskside">Deskside Office</a> <span>ทีม AI agent ในออฟฟิศจำลอง</span></dd>
+                            <dt>ประสบการณ์ทำงาน</dt>
+                            <dd>{{ experience }} <span>3 บริษัท, ระบบที่ใช้งานจริง {{ programs.length || 7 }} ระบบ</span></dd>
                         </div>
                     </dl>
-                </div>
-            </section>
-
-            <!-- Deskside Office (featured) -->
-            <section id="deskside" class="deskside">
-                <div class="wrap">
-                    <div class="deskside__head">
-                        <div class="chips">
-                            <span class="chip chip--lamp">โปรเจกต์ที่ผมพัฒนาเอง</span>
-                            <span class="chip">Open source, MIT</span>
-                        </div>
-                        <h2 class="deskside__title">Deskside Office</h2>
-                        <p class="deskside__lede">
-                            ออฟฟิศจำลองแบบ isometric ที่ Claude Code agents ทำงานเป็นทีม แต่ละตัวนั่งโต๊ะทำงานในโฟลเดอร์โปรเจกต์จริงบนเครื่องเรา
-                            เราเดินไปสั่งงาน ดูมันทำ อ่าน diff แล้วกดอนุมัติ เหมือนคุมทีมโดยไม่ต้องสลับหน้าต่าง terminal
-                        </p>
-                        <div class="deskside__actions">
-                            <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="btn btn--lamp">
-                                <GithubOutlined /> ดูโค้ดบน GitHub
-                            </a>
-                            <a :href="`${DESKSIDE_REPO}/releases/latest`" target="_blank" rel="noopener"
-                                class="btn btn--ghost">
-                                <WindowsOutlined /> ดาวน์โหลดสำหรับ Windows
-                            </a>
-                        </div>
-                    </div>
-
-                    <figure class="shot shot--main">
-                        <img src="/images/deskside/office.th.jpg" width="1440" height="860"
-                            alt="ออฟฟิศใน Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่งที่มุมขวา" />
-                        <figcaption>agent ยกมือขออนุญาตก่อนรันคำสั่งใหม่ เรากดอนุมัติ อนุญาตตลอด หรือไม่อนุญาตได้จากการ์ดด้านขวา</figcaption>
-                    </figure>
-
-                    <div class="flow">
-                        <h3 class="flow__title">งานหนึ่งชิ้น เดินผ่าน 5 ขั้น</h3>
-                        <ol class="flow__steps">
-                            <li v-for="step in desksideFlow" :key="step.name">
-                                <strong>{{ step.name }}</strong>
-                                <span>{{ step.text }}</span>
-                            </li>
-                        </ol>
-                    </div>
-
-                    <div class="built">
-                        <h3 class="built__title">สิ่งที่ผมออกแบบและเขียนเองทั้งหมด</h3>
-                        <ul class="built__list">
-                            <li v-for="item in desksideBuilt" :key="item.title">
-                                <component :is="item.icon" class="built__icon" />
-                                <div>
-                                    <h4>{{ item.title }}</h4>
-                                    <p>{{ item.text }}</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="gallery">
-                        <figure class="shot">
-                            <img src="/images/deskside/board.th.webp" loading="lazy" width="2640" height="1760"
-                                alt="บอร์ดงาน: โน้ตถึง AI ขั้นตอนที่ AI ทำ และคอลัมน์งานของเพื่อนร่วมทีมแต่ละคน" />
-                            <figcaption>บอร์ดงาน: บอก AI ว่าจะแบ่งงานยังไง ย้ายการ์ดเองได้ แล้วส่งให้ทีม</figcaption>
-                        </figure>
-                        <figure class="shot">
-                            <img src="/images/deskside/web-to-team.th.webp" loading="lazy" width="2400" height="2096"
-                                alt="งานหนึ่งชิ้นจากแถวในหน้าเว็บ ผ่าน Chrome extension ไปเป็นการ์ดบนบอร์ด จนถึงโต๊ะของ agent" />
-                            <figcaption>จากแถวในหน้า task tracker ผ่าน Chrome extension ไปถึงโต๊ะของ agent</figcaption>
-                        </figure>
-                    </div>
-
-                    <div class="stack">
-                        <span class="stack__label">สร้างด้วย</span>
-                        <span v-for="t in desksideStack" :key="t" class="chip">{{ t }}</span>
-                    </div>
                 </div>
             </section>
 
@@ -204,6 +131,46 @@
                     </div>
                 </dl>
             </section>
+
+            <!-- Side project: Deskside Office -->
+            <section id="deskside" class="section wrap">
+                <div class="section__head">
+                    <h2>Side project</h2>
+                    <p>โปรเจกต์ส่วนตัวที่ผมพัฒนาเองนอกเวลางาน เปิดเป็น open source</p>
+                </div>
+                <article class="side">
+                    <div>
+                        <h3 class="side__title">Deskside Office</h3>
+                        <p class="side__lede">
+                            แอปที่ให้ Claude Code agents ทำงานเป็นทีมในออฟฟิศจำลองแบบ isometric
+                            สั่งงาน ดู diff และอนุมัติคำสั่งก่อนรันได้จากหน้าจอเดียว
+                        </p>
+                        <ul class="side__points">
+                            <li>ระบบขออนุญาตก่อนรันคำสั่งผ่าน MCP และ undo งานทั้งชิ้นได้ในคลิกเดียว</li>
+                            <li>Chrome extension ดึงงานจาก task tracker เข้าบอร์ดให้อัตโนมัติ</li>
+                            <li>ใช้มือถือเป็นรีโมตได้ รองรับ 9 ภาษา และมี installer สำหรับ Windows</li>
+                        </ul>
+                        <div class="chips">
+                            <span v-for="t in desksideStack" :key="t" class="chip">{{ t }}</span>
+                        </div>
+                        <div class="side__actions">
+                            <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="btn btn--small btn--lamp">
+                                <GithubOutlined /> ดูโค้ดบน GitHub
+                            </a>
+                            <a :href="`${DESKSIDE_REPO}/releases/latest`" target="_blank" rel="noopener"
+                                class="btn btn--small btn--ghost">
+                                <WindowsOutlined /> ดาวน์โหลด
+                            </a>
+                        </div>
+                    </div>
+                    <a :href="DESKSIDE_REPO" target="_blank" rel="noopener" class="side__shot"
+                        aria-label="เปิด Deskside Office บน GitHub">
+                        <img src="/images/deskside/office.th.jpg" width="1440" height="860" loading="lazy"
+                            alt="หน้าจอ Deskside Office: agent นั่งทำงานที่โต๊ะ และมีการ์ดขออนุญาตรันคำสั่ง" />
+                    </a>
+                </article>
+            </section>
+
 
             <!-- Contact -->
             <section id="contact" class="contact">
@@ -307,8 +274,7 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { Analytics } from '@vercel/analytics/nuxt'
 import {
     GithubOutlined, WindowsOutlined, MailOutlined, PhoneOutlined, MessageOutlined, FacebookOutlined,
-    FilePdfOutlined, CloseOutlined, AppstoreOutlined, SafetyCertificateOutlined, TeamOutlined,
-    ChromeOutlined, DollarOutlined, MobileOutlined,
+    FilePdfOutlined, CloseOutlined,
 } from '@ant-design/icons-vue'
 import { ExamJobsMaps } from '#components'
 import Caldebt from '~/components/ExamJobs/Caldebt.vue'
@@ -365,41 +331,6 @@ const jobs = [
             'กฎหมาย คำนวณหนี้สิน: ตารางผ่อนชำระและออกเอกสาร PDF',
             'UserMonitor, JJ Properties และ Waijai ประกันภัย (back office)',
         ],
-    },
-]
-
-const desksideFlow = [
-    { name: 'รับงาน', text: 'สอนหน้าเว็บให้ AI อ่านครั้งเดียว งานจะเข้ามาเองทุกเช้า' },
-    { name: 'วางแผน', text: 'AI เสนอว่าใครทำ งานใหญ่แค่ไหน และทำอะไรก่อน' },
-    { name: 'ลงมือ', text: 'มีแผนก่อนแตะไฟล์ และถามก่อนรันคำสั่งใหม่ทุกครั้ง' },
-    { name: 'ตรวจ', text: 'QA ตรวจก่อนถึงมือเรา แล้วเราอนุมัติหรือ undo ทั้งงาน' },
-    { name: 'ปิดงาน', text: 'ส่งสรุปกลับไปที่หน้างาน และกรอก log work ให้' },
-]
-
-const desksideBuilt = [
-    {
-        icon: AppstoreOutlined, title: 'ออฟฟิศ 2.5D และ 3D',
-        text: 'agent แต่ละตัวเป็นตัวละครนั่งโต๊ะ เดินด้วย WASD กด E เพื่อคุย กด F เพื่อดู diff สร้างด้วย three.js',
-    },
-    {
-        icon: SafetyCertificateOutlined, title: 'ขออนุญาตก่อนรันคำสั่ง',
-        text: 'คำสั่งที่ยังไม่อนุญาตจะรอเรากดผ่าน MCP ทั้งบนจอและบนมือถือ และ undo งานทั้งชิ้นได้ในคลิกเดียว',
-    },
-    {
-        icon: TeamOutlined, title: 'ทีมที่แบ่งบทบาทกัน',
-        text: 'tech lead แตกงานใหญ่ QA ตรวจงานก่อนส่ง มีประชุมวางแผน และรันเทสต์หลังทุกการแก้ไข',
-    },
-    {
-        icon: ChromeOutlined, title: 'Chrome extension',
-        text: 'ดึงงานจาก task tracker ที่ใช้อยู่แล้ว คลิกขวาเปลี่ยนข้อความเป็นงาน และวางสรุปกลับในช่องคอมเมนต์',
-    },
-    {
-        icon: DollarOutlined, title: 'คุมค่าใช้จ่าย',
-        text: 'เลือกโมเดลตามงาน แชตใช้ Sonnet ประชุมใช้ Haiku และเห็นค่าใช้จ่ายของแต่ละคนในทีม',
-    },
-    {
-        icon: MobileOutlined, title: 'มือถือเป็นรีโมต',
-        text: 'สแกน QR ผ่าน Wi-Fi หรือ Tailscale รองรับ 9 ภาษา มี installer สำหรับ Windows และข้อมูลทั้งหมดอยู่ในเครื่อง',
     },
 ]
 
@@ -807,201 +738,57 @@ onBeforeUnmount(() => {
     .now { width: 100%; }
 }
 
-/* ---------- Deskside ---------- */
-.deskside {
-    position: relative;
-    padding: 104px 0 112px;
-    background:
-        radial-gradient(60% 50% at 50% 0%, rgba(255, 200, 69, .10), transparent 70%),
-        var(--desk);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.deskside__head {
-    max-width: 760px;
-}
-
-.deskside__title {
-    margin-top: 20px;
-    font-size: clamp(2.5rem, 6vw, 4rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-}
-
-.deskside__lede {
-    margin-top: 20px;
-    font-size: 1.125rem;
-    color: #c9d1e6;
-    max-width: 62ch;
-}
-
-.deskside__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-}
-
-.shot {
-    margin: 0;
-}
-
-.shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
+/* ---------- Side project (Deskside) ---------- */
+.side {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 40px;
+    align-items: center;
+    padding: 32px;
+    border-radius: 16px;
     border: 1px solid var(--line);
-    background: var(--ink);
+    background: var(--desk);
 }
 
-.shot figcaption {
-    margin-top: 12px;
-    font-size: 0.9rem;
-    color: var(--mute);
-}
-
-/* The gold outline: borrowed from Deskside's own "follow the gold outline" screenshots */
-.shot--main {
-    margin-top: 56px;
-}
-
-.shot--main img {
-    border: 2px solid var(--lamp);
-    box-shadow: 0 0 0 8px rgba(255, 200, 69, .08), 0 30px 80px -20px rgba(0, 0, 0, .6);
-}
-
-.flow {
-    margin-top: 72px;
-}
-
-.flow__title,
-.built__title {
-    font-size: 1.35rem;
-    font-weight: 600;
-    margin-bottom: 24px;
-}
-
-.flow__steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    counter-reset: step;
-    border-top: 2px solid var(--line);
-}
-
-.flow__steps li {
-    counter-increment: step;
-    position: relative;
-    padding: 20px 16px 0 0;
-}
-
-.flow__steps li::before {
-    content: counter(step);
-    position: absolute;
-    top: -15px;
-    left: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--lamp);
-    color: var(--ink);
-    font-family: var(--font-display);
+.side__title {
+    font-size: 1.6rem;
     font-weight: 700;
-    font-size: 0.85rem;
 }
 
-.flow__steps strong {
-    display: block;
-    margin-top: 6px;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
+.side__lede {
+    margin-top: 10px;
+    color: #c9d1e6;
 }
 
-.flow__steps span {
-    display: block;
-    margin-top: 4px;
-    color: var(--mute);
-    font-size: 0.925rem;
-}
-
-@media (max-width: 860px) {
-    .flow__steps {
-        grid-template-columns: 1fr;
-        border-top: 0;
-        border-left: 2px solid var(--line);
-        margin-left: 14px;
-    }
-    .flow__steps li { padding: 0 0 24px 28px; }
-    .flow__steps li::before { top: 2px; left: -15px; }
-    .flow__steps strong { margin-top: 0; }
-}
-
-.built {
-    margin-top: 72px;
-}
-
-.built__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 32px 40px;
-}
-
-.built__list li {
-    display: flex;
-    gap: 16px;
-}
-
-.built__icon {
-    flex-shrink: 0;
-    font-size: 1.4rem;
-    color: var(--lamp);
-    margin-top: 4px;
-}
-
-.built__list h4 {
-    font-size: 1.05rem;
-    font-weight: 600;
-}
-
-.built__list p {
-    margin-top: 4px;
+.side__points {
+    margin: 16px 0 20px;
+    padding-left: 20px;
     color: var(--mute);
     font-size: 0.95rem;
 }
 
-.gallery {
-    margin-top: 72px;
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 24px;
-    align-items: start;
+.side__points li + li {
+    margin-top: 4px;
 }
 
-@media (max-width: 760px) {
-    .gallery { grid-template-columns: 1fr; }
-}
-
-.stack {
-    margin-top: 56px;
+.side__actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+    gap: 10px;
+    margin-top: 24px;
 }
 
-.stack__label {
-    color: var(--mute);
-    margin-right: 8px;
+.side__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid var(--lamp);
+}
+
+@media (max-width: 860px) {
+    .side { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
+    .side__shot { order: -1; }
 }
 
 /* ---------- Timeline ---------- */

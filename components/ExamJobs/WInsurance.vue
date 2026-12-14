@@ -16,8 +16,8 @@
                     <a-row>
                         <a-col style="justify-items: center;" :xs="24" :sm="24" :md="typeSubmit ? 12 : 24"
                             :lg="typeSubmit ? 12 : 24">
-                            <img src="https://www.roojai.com/wp-content/themes/roojai-kit-3/assets/img/pa/pa-coverage.png"
-                                alt="ภาพทรัพย์" class="w-80" style="height: auto; margin-bottom: 16px;" />
+                            <img src="/images/projects/insurance.svg"
+                                alt="ภาพประกัน" class="w-80 rounded-xl" style="height: auto; margin-bottom: 16px;" />
                             <a-row class="justify-start">
                                 <a-col>
                                     <p><strong>ประเภทประกัน:</strong> {{ name }}</p>

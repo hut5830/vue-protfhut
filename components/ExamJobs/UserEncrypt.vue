@@ -2,13 +2,11 @@
     <div>
         <a-row :gutter="16">
             <a-col :xs="24" :sm="24" :md="5" :lg="5" class="place-items-center">
-                <img src="https://static-00.iconduck.com/assets.00/unlock-icon-512x512-g3tkdh5e.png" alt="Unlock Icon"
-                    width="250" height="250">
+                <component :is="encryptCheck ? LockOutlined : UnlockOutlined" class="encrypt-icon" :class="encryptCheck ? 'text-green-600' : 'text-amber-500'" />
                 <br />
                 <div>
                     <a-button class="flex items-center" type="primary" @click="encryptCheck = !encryptCheck">
-                        <img src="https://static-00.iconduck.com/assets.00/key-icon-512x510-f5hzglej.png" alt="Key Icon"
-                            class="w-4 h-4 mr-2">{{ encryptCheck ? 'Decrypt' : 'Encrypt' }}</a-button>
+                        <KeyOutlined class="mr-2" />{{ encryptCheck ? 'Decrypt' : 'Encrypt' }}</a-button>
                 </div>
             </a-col>
             <a-col :xs="24" :sm="24" :md="19" :lg="19">
@@ -26,7 +24,13 @@
 </template>
 
 <script setup lang="ts">
+import { KeyOutlined, LockOutlined, UnlockOutlined } from '@ant-design/icons-vue';
 const encryptCheck = ref<boolean>(false);
 </script>
 
-<style scoped></style>
+<style scoped>
+.encrypt-icon {
+    font-size: 120px;
+    margin: 8px 0 16px;
+}
+</style>
